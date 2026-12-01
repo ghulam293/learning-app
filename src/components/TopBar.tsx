@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, ChevronLeft, Flame, Languages, Moon, Star, Sun, Volume2, VolumeX } from 'lucide-react';
+import { BarChart3, ChevronLeft, Flame, Languages, Menu, Moon, Star, Sun, Volume2, VolumeX } from 'lucide-react';
 import { ExactGrade, GradeTier } from '../types';
 import { GRADE_TIERS } from '../data/curriculum';
 import { playTap } from '../utils/sound';
@@ -13,6 +13,7 @@ interface TopBarProps {
   darkMode: boolean;
   muted: boolean;
   showArabic: boolean;
+  onOpenMenu: () => void;
   onOpenReport: () => void;
   onToggleArabic: () => void;
   onToggleDarkMode: () => void;
@@ -29,6 +30,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   darkMode,
   muted,
   showArabic,
+  onOpenMenu,
   onOpenReport,
   onToggleArabic,
   onToggleDarkMode,
@@ -56,8 +58,24 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className={`h-1 w-full bg-gradient-to-r ${accentStrip}`} />
 
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-15 sm:h-16 flex items-center justify-between gap-2">
-        {/* Left: Back to Grades + Selected Grade & Stage */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        {/* Left: Mobile Sidebar Drawer Toggle + Back to Grades + Active Grade */}
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onOpenMenu();
+            }}
+            aria-label="Open navigation menu"
+            className={`lg:hidden spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer shrink-0 ${
+              darkMode
+                ? 'bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700'
+                : 'bg-white border-[#E2DACB] text-[#132645] hover:bg-[#F3EEE3]'
+            }`}
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -68,11 +86,11 @@ export const TopBar: React.FC<TopBarProps> = ({
             className={`spring-btn px-2.5 sm:px-3.5 h-10 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer shrink-0 ${
               darkMode
                 ? 'bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700'
-                : 'bg-[#EFF6FF] border-[#BFDBFE] text-[#162D59] hover:bg-[#DBEAFE]'
+                : 'bg-white border-[#E2DACB] text-[#132645] hover:bg-[#F3EEE3]'
             }`}
           >
             <ChevronLeft className="w-4 h-4" />
-            <span className="hidden xs:inline sm:inline">Grades</span>
+            <span className="hidden sm:inline">Grades</span>
           </button>
 
           <div className="flex items-center gap-2 min-w-0">

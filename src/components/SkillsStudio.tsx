@@ -42,6 +42,7 @@ interface SkillsStudioProps {
   darkMode: boolean;
   showArabic: boolean;
   initialMode?: SkillMode;
+  onModeChange?: (mode: SkillMode) => void;
   completedSkills: SkillMode[];
   onCompleteSkill: (skill: SkillMode, itemId: string) => void;
   onEarnStars: (amount: number, reason: string) => void;
@@ -113,6 +114,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   darkMode,
   showArabic,
   initialMode = 'listening',
+  onModeChange,
   completedSkills,
   onCompleteSkill,
   onEarnStars,
@@ -122,6 +124,11 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
+
+  const handleSwitchMode = (nextMode: SkillMode) => {
+    setMode(nextMode);
+    onModeChange?.(nextMode);
+  };
 
   // --- LISTENING STATE ---
   const listeningList = useMemo(() => LISTENING_EXERCISES[tier], [tier]);
@@ -536,7 +543,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
               onClick={() => {
                 playTap();
                 stopSpeaking();
-                setMode(tab.id);
+                handleSwitchMode(tab.id);
               }}
               className={`spring-btn rounded-2xl p-3 sm:p-4 border text-left flex items-center gap-3 cursor-pointer ${
                 isActive

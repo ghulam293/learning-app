@@ -16,6 +16,7 @@ import { AmbientSky } from './components/AmbientSky';
 import { GradeSelector } from './components/GradeSelector';
 import { TopBar } from './components/TopBar';
 import { BottomDock } from './components/BottomDock';
+import { Sidebar } from './components/Sidebar';
 import { MascotCoachBanner } from './components/SalemMascot';
 import { computeTierProgress } from './components/ReportDashboard';
 import { isSoundEnabled, playTap, setSoundEnabled } from './utils/sound';
@@ -106,6 +107,7 @@ export default function App() {
   const [exactGrade, setExactGrade] = useState<ExactGrade | null>(saved.lastExactGrade);
   const [activeTab, setActiveTab] = useState<TabId>('watch');
   const [activeSkillMode, setActiveSkillMode] = useState<SkillMode>('listening');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [muted, setMuted] = useState(!isSoundEnabled());
   const [toast, setToast] = useState<StarToast | null>(null);
@@ -343,8 +345,37 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 pb-24 sm:pb-12"
+            className="relative z-10 min-h-screen flex"
           >
+            {/* Classical Left Sidebar (Fixed on Laptop, Slide-Out Drawer on Mobile/Tablet) */}
+            <Sidebar
+              tier={selectedTier}
+              exactGrade={exactGrade}
+              activeTab={activeTab}
+              activeSkillMode={activeSkillMode}
+              stars={saved.stars}
+              streak={saved.streak}
+              darkMode={isScholarDark}
+              muted={muted}
+              showArabic={saved.showArabic}
+              mobileOpen={mobileMenuOpen}
+              progressSummary={progressSummary}
+              onCloseMobile={() => setMobileMenuOpen(false)}
+              onNavigateTab={(tab) => setActiveTab(tab)}
+              onNavigateSkill={(skill) => {
+                setActiveSkillMode(skill);
+                setActiveTab('skills');
+              }}
+              onToggleArabic={handleToggleArabic}
+              onToggleMute={handleToggleMute}
+              onToggleDarkMode={() => setDarkMode((d) => !d)}
+              onBackHome={() => {
+                setMobileMenuOpen(false);
+                setSelectedTier(null);
+              }}
+            />
+
+            <div className="flex-1 min-w-0 pb-24 sm:pb-12">
             <TopBar
               tier={selectedTier}
               exactGrade={exactGrade}
@@ -354,6 +385,7 @@ export default function App() {
               darkMode={isScholarDark}
               muted={muted}
               showArabic={saved.showArabic}
+              onOpenMenu={() => setMobileMenuOpen(true)}
               onOpenReport={() => setActiveTab('journey')}
               onToggleArabic={handleToggleArabic}
               onToggleDarkMode={() => setDarkMode((d) => !d)}
@@ -361,10 +393,10 @@ export default function App() {
               onBackHome={() => setSelectedTier(null)}
             />
 
-            <main className="max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
-              {/* Desktop & Tablet Clean 5-Step Color-Coded Navigation Bar */}
+            <main className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
+              {/* Tablet Horizontal 5-Step Bar (hidden on phone where BottomDock is active, and hidden on laptop where Left Sidebar is visible) */}
               <div
-                className={`no-print hidden sm:grid sm:grid-cols-5 gap-1.5 rounded-2xl p-1.5 border ${
+                className={`no-print hidden sm:grid lg:hidden sm:grid-cols-5 gap-1.5 rounded-2xl p-1.5 border ${
                   isScholarDark
                     ? 'bg-[#152036] border-slate-700/80'
                     : 'bg-white border-[#DCE4F0] shadow-classic'
@@ -481,6 +513,7 @@ export default function App() {
                         darkMode={isScholarDark}
                         showArabic={saved.showArabic}
                         initialMode={activeSkillMode}
+                        onModeChange={setActiveSkillMode}
                         completedSkills={saved.completedSkills}
                         onCompleteSkill={handleCompleteSkill}
                         onEarnStars={handleEarnStars}
@@ -531,6 +564,7 @@ export default function App() {
               darkMode={isScholarDark}
               onSelectTab={setActiveTab}
             />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -2,6 +2,7 @@ import React from 'react';
 import { BarChart3, ChevronLeft, Flame, Languages, Menu, Moon, Star, Sun, Volume2, VolumeX } from 'lucide-react';
 import { ExactGrade, GradeTier } from '../types';
 import { GRADE_TIERS } from '../data/curriculum';
+import { SearchNavigateAction, TopUtilities } from './TopUtilities';
 import { playTap } from '../utils/sound';
 
 interface TopBarProps {
@@ -15,6 +16,7 @@ interface TopBarProps {
   showArabic: boolean;
   onOpenMenu: () => void;
   onOpenReport: () => void;
+  onSearchNavigate: (action: SearchNavigateAction) => void;
   onToggleArabic: () => void;
   onToggleDarkMode: () => void;
   onToggleMute: () => void;
@@ -32,6 +34,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   showArabic,
   onOpenMenu,
   onOpenReport,
+  onSearchNavigate,
   onToggleArabic,
   onToggleDarkMode,
   onToggleMute,
@@ -112,8 +115,16 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         </div>
 
-        {/* Right: Live % Report Pill, Streak, Stars, Arabic Helper, Dark Mode, Sound */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right: Search, Notes, Notifications, Live %, Stars, Arabic, Dark Mode, Sound */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <TopUtilities
+            stars={stars}
+            streak={streak}
+            overallPct={overallPct}
+            darkMode={darkMode}
+            onNavigate={onSearchNavigate}
+          />
+
           <button
             type="button"
             onClick={() => {
@@ -121,10 +132,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               onOpenReport();
             }}
             title="View Learning Report Dashboard"
-            className={`spring-btn px-2.5 h-10 rounded-xl border font-extrabold text-xs sm:text-sm flex items-center gap-1 cursor-pointer ${
+            className={`hidden sm:flex spring-btn px-2.5 h-10 rounded-xl border font-extrabold text-xs sm:text-sm items-center gap-1 cursor-pointer ${
               darkMode
                 ? 'bg-[#0F766E]/25 border-[#14B8A6]/40 text-[#5EEAD4]'
-                : 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E] hover:bg-[#CCFBF1]'
+                : 'bg-[#EDF7F5] border-[#BBDCD6] text-[#1A5E56] hover:bg-[#DCF0EC]'
             }`}
           >
             <BarChart3 className="w-4 h-4 shrink-0" />
@@ -133,10 +144,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {tier === 'scholar' && (
             <div
-              className={`hidden md:flex items-center gap-1 px-2.5 h-10 rounded-xl font-bold text-xs border ${
+              className={`hidden xl:flex items-center gap-1 px-2.5 h-10 rounded-xl font-bold text-xs border ${
                 darkMode
                   ? 'bg-[#DC4C46]/20 border-[#DC4C46]/40 text-[#FCA5A5]'
-                  : 'bg-[#FEE2E2]/80 border-[#FECACA] text-[#B91C1C]'
+                  : 'bg-[#FAF0F0] border-[#E5C0C2] text-[#8F1D21]'
               }`}
             >
               <Flame className="w-3.5 h-3.5 fill-current" />
@@ -146,13 +157,13 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Golden Stars Counter */}
           <div
-            className={`flex items-center gap-1 px-2.5 sm:px-3 h-10 rounded-xl border font-extrabold text-xs sm:text-sm ${
+            className={`hidden sm:flex items-center gap-1 px-2.5 h-10 rounded-xl border font-extrabold text-xs sm:text-sm ${
               darkMode
                 ? 'bg-[#D97706]/20 border-[#F59E0B]/40 text-[#FDE68A]'
-                : 'bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A]/70 border-[#F59E0B]/40 text-[#92400E]'
+                : 'bg-[#FDF6E7] border-[#DFC793] text-[#8B6215]'
             }`}
           >
-            <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
+            <Star className="w-4 h-4 fill-[#C9972C] text-[#C9972C]" />
             <span>{stars}</span>
           </div>
 
@@ -165,16 +176,16 @@ export const TopBar: React.FC<TopBarProps> = ({
             }}
             title={showArabic ? 'Hide Arabic word hints' : 'Show Arabic word hints'}
             aria-label={showArabic ? 'Hide Arabic word hints' : 'Show Arabic word hints'}
-            className={`spring-btn px-2.5 h-10 rounded-xl border text-xs font-bold flex items-center gap-1 cursor-pointer ${
+            className={`hidden sm:flex spring-btn px-2.5 h-10 rounded-xl border text-xs font-bold items-center gap-1 cursor-pointer ${
               showArabic
-                ? 'bg-[#0F766E] border-[#0F766E] text-white shadow-sm'
+                ? 'bg-[#1A5E56] border-[#1A5E56] text-white shadow-sm'
                 : darkMode
                 ? 'bg-slate-800 border-slate-700 text-slate-300'
-                : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#475569] hover:border-[#0F766E]'
+                : 'bg-white border-[#E2DACB] text-[#5B6475] hover:border-[#1A5E56]'
             }`}
           >
             <Languages className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">عربي</span>
+            <span className="hidden md:inline">عربي</span>
           </button>
 
           {/* Dark Mode for Grades 7–9 */}

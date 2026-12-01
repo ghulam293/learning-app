@@ -9,11 +9,13 @@ import {
 } from 'lucide-react';
 import { ExactGrade, GradeTier, OutfitId, SkillMode, TabId } from '../types';
 import { EXACT_GRADES, GRADE_TIERS } from '../data/curriculum';
+import { TopUtilities } from './TopUtilities';
 import { playPop, playTap, speakText } from '../utils/sound';
 
 interface GradeSelectorProps {
   stars: number;
   streak: number;
+  overallPct?: number;
   outfit: OutfitId;
   lastExactGrade: ExactGrade | null;
   onSelectTier: (
@@ -89,6 +91,7 @@ const LEVEL_CARDS: {
 export const GradeSelector: React.FC<GradeSelectorProps> = ({
   stars,
   streak,
+  overallPct = 0,
   lastExactGrade,
   onSelectTier,
 }) => {
@@ -140,12 +143,25 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <TopUtilities
+              stars={stars}
+              streak={streak}
+              overallPct={overallPct}
+              onNavigate={(action) => {
+                onSelectTier(
+                  action.tier || quickGradeEntry.tier,
+                  action.exactGrade || quickGradeEntry.grade,
+                  action.tab,
+                  action.skill
+                );
+              }}
+            />
             <button
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Progress Report and Oman Map!')}
               title="Open Progress Report & Stars"
-              className="spring-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FDF6E7] border border-[#DFC793] text-[#8B6215] font-bold text-xs sm:text-sm cursor-pointer"
+              className="spring-btn flex items-center gap-1 px-2.5 sm:px-3 h-10 rounded-xl bg-[#FDF6E7] border border-[#DFC793] text-[#8B6215] font-bold text-xs sm:text-sm cursor-pointer"
             >
               <Star className="w-4 h-4 fill-[#C9972C] text-[#C9972C]" />
               <span>{stars}</span>
@@ -154,7 +170,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Learning Streak and Report!')}
               title="Open Learning Streak & Report"
-              className="spring-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF0F0] border border-[#E5C0C2] text-[#8F1D21] font-bold text-sm cursor-pointer"
+              className="spring-btn hidden md:flex items-center gap-1.5 px-3 h-10 rounded-xl bg-[#FAF0F0] border border-[#E5C0C2] text-[#8F1D21] font-bold text-sm cursor-pointer"
             >
               <Flame className="w-4 h-4 fill-current" />
               <span>{streak}d</span>

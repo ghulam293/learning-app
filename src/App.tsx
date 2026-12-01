@@ -323,6 +323,7 @@ export default function App() {
             <GradeSelector
               stars={saved.stars}
               streak={saved.streak}
+              overallPct={progressSummary.overallPct}
               outfit={saved.outfit}
               lastExactGrade={saved.lastExactGrade}
               onSelectTier={(tier, pickedGrade, initialTab = 'watch', initialSkill) => {
@@ -387,6 +388,15 @@ export default function App() {
               showArabic={saved.showArabic}
               onOpenMenu={() => setMobileMenuOpen(true)}
               onOpenReport={() => setActiveTab('journey')}
+              onSearchNavigate={(action) => {
+                if (action.tier) setSelectedTier(action.tier);
+                if (action.exactGrade) {
+                  setExactGrade(action.exactGrade);
+                  setSaved((prev) => ({ ...prev, lastExactGrade: action.exactGrade ?? null }));
+                }
+                if (action.skill) setActiveSkillMode(action.skill);
+                setActiveTab(action.tab);
+              }}
               onToggleArabic={handleToggleArabic}
               onToggleDarkMode={() => setDarkMode((d) => !d)}
               onToggleMute={handleToggleMute}

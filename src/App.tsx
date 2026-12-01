@@ -105,6 +105,7 @@ export default function App() {
   const [selectedTier, setSelectedTier] = useState<GradeTier | null>(null);
   const [exactGrade, setExactGrade] = useState<ExactGrade | null>(saved.lastExactGrade);
   const [activeTab, setActiveTab] = useState<TabId>('watch');
+  const [activeSkillMode, setActiveSkillMode] = useState<SkillMode>('listening');
   const [darkMode, setDarkMode] = useState(false);
   const [muted, setMuted] = useState(!isSoundEnabled());
   const [toast, setToast] = useState<StarToast | null>(null);
@@ -322,13 +323,16 @@ export default function App() {
               streak={saved.streak}
               outfit={saved.outfit}
               lastExactGrade={saved.lastExactGrade}
-              onSelectTier={(tier, pickedGrade) => {
+              onSelectTier={(tier, pickedGrade, initialTab = 'watch', initialSkill) => {
                 setSelectedTier(tier);
                 setExactGrade(pickedGrade ?? null);
                 if (pickedGrade) {
                   setSaved((prev) => ({ ...prev, lastExactGrade: pickedGrade }));
                 }
-                setActiveTab('watch');
+                if (initialSkill) {
+                  setActiveSkillMode(initialSkill);
+                }
+                setActiveTab(initialTab);
               }}
             />
           </motion.div>
@@ -476,6 +480,7 @@ export default function App() {
                         outfit={saved.outfit}
                         darkMode={isScholarDark}
                         showArabic={saved.showArabic}
+                        initialMode={activeSkillMode}
                         completedSkills={saved.completedSkills}
                         onCompleteSkill={handleCompleteSkill}
                         onEarnStars={handleEarnStars}

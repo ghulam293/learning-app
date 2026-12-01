@@ -41,6 +41,7 @@ interface SkillsStudioProps {
   outfit: OutfitId;
   darkMode: boolean;
   showArabic: boolean;
+  initialMode?: SkillMode;
   completedSkills: SkillMode[];
   onCompleteSkill: (skill: SkillMode, itemId: string) => void;
   onEarnStars: (amount: number, reason: string) => void;
@@ -111,11 +112,16 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   outfit,
   darkMode,
   showArabic,
+  initialMode = 'listening',
   completedSkills,
   onCompleteSkill,
   onEarnStars,
 }) => {
-  const [mode, setMode] = useState<SkillMode>('listening');
+  const [mode, setMode] = useState<SkillMode>(initialMode);
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
   // --- LISTENING STATE ---
   const listeningList = useMemo(() => LISTENING_EXERCISES[tier], [tier]);

@@ -8,7 +8,7 @@ import {
   Star,
   Volume2,
 } from 'lucide-react';
-import { ExactGrade, GradeTier, OutfitId } from '../types';
+import { ExactGrade, GradeTier, OutfitId, SkillMode, TabId } from '../types';
 import { EXACT_GRADES, GRADE_TIERS } from '../data/curriculum';
 import { SalemMascot, SaraMascot } from './SalemMascot';
 import { playPop, playTap, speakText } from '../utils/sound';
@@ -18,7 +18,12 @@ interface GradeSelectorProps {
   streak: number;
   outfit: OutfitId;
   lastExactGrade: ExactGrade | null;
-  onSelectTier: (tier: GradeTier, exactGrade?: ExactGrade) => void;
+  onSelectTier: (
+    tier: GradeTier,
+    exactGrade?: ExactGrade,
+    initialTab?: TabId,
+    initialSkill?: SkillMode
+  ) => void;
 }
 
 const LEVEL_CARDS: {
@@ -86,13 +91,28 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
   lastExactGrade,
   onSelectTier,
 }) => {
-  const handlePick = (tier: GradeTier, exactGrade?: ExactGrade) => {
+  const handlePick = (
+    tier: GradeTier,
+    exactGrade?: ExactGrade,
+    initialTab: TabId = 'watch',
+    initialSkill?: SkillMode
+  ) => {
     playPop();
     const spoken = exactGrade
       ? `Welcome ${exactGrade}! ${GRADE_TIERS[tier].voiceWelcome}`
       : GRADE_TIERS[tier].voiceWelcome;
     speakText(spoken);
-    onSelectTier(tier, exactGrade);
+    onSelectTier(tier, exactGrade, initialTab, initialSkill);
+  };
+
+  const quickGradeEntry =
+    EXACT_GRADES.find((g) => g.grade === lastExactGrade) ||
+    EXACT_GRADES.find((g) => g.grade === 'Grade 4')!;
+
+  const handleQuickJump = (tab: TabId, skill?: SkillMode, spokenLabel?: string) => {
+    playPop();
+    if (spokenLabel) speakText(spokenLabel, 0.96);
+    onSelectTier(quickGradeEntry.tier, quickGradeEntry.grade, tab, skill);
   };
 
   return (
@@ -120,14 +140,24 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A]/70 border border-[#F59E0B]/50 text-[#92400E] font-extrabold text-xs sm:text-sm shadow-xs">
+            <button
+              type="button"
+              onClick={() => handleQuickJump('journey', undefined, 'Opening your Progress Report and Oman Map!')}
+              title="Open Progress Report & Stars"
+              className="spring-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A]/70 border border-[#F59E0B]/50 text-[#92400E] font-extrabold text-xs sm:text-sm shadow-xs cursor-pointer"
+            >
               <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
               <span>{stars}</span>
-            </div>
-            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEE2E2]/80 border border-[#EF4444]/30 text-[#B91C1C] font-bold text-sm">
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickJump('journey', undefined, 'Opening your Learning Streak and Report!')}
+              title="Open Learning Streak & Report"
+              className="spring-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEE2E2]/80 border border-[#EF4444]/30 text-[#B91C1C] font-bold text-sm cursor-pointer"
+            >
               <Flame className="w-4 h-4 fill-current" />
               <span>{streak}d</span>
-            </div>
+            </button>
           </div>
         </div>
       </header>
@@ -349,44 +379,75 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
           ))}
         </section>
 
-        {/* Compact 4-Feature Strip */}
+        {/* Compact 4-Feature Interactive Quick-Launch Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="bg-white rounded-xl border border-[#DCE4F0] p-3.5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#162D59] text-white flex items-center justify-center text-lg shrink-0">
+          <button
+            type="button"
+            onClick={() => handleQuickJump('watch', undefined, 'Opening Video Courses!')}
+            className="spring-btn group bg-white hover:bg-[#EFF6FF] rounded-xl border border-[#DCE4F0] hover:border-[#162D59] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#162D59] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
               🎬
             </div>
-            <div>
-              <div className="font-bold text-sm text-[#0F172A]">Video Courses</div>
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+                <span className="truncate">Video Courses</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#162D59] shrink-0" />
+              </div>
               <div className="text-xs text-[#64748B]">3 Lectures / Stage</div>
             </div>
-          </div>
-          <div className="bg-white rounded-xl border border-[#DCE4F0] p-3.5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0F766E] text-white flex items-center justify-center text-lg shrink-0">
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleQuickJump('skills', 'listening', 'Opening Listening and Reading Studio!')}
+            className="spring-btn group bg-white hover:bg-[#F0FDFA] rounded-xl border border-[#DCE4F0] hover:border-[#0F766E] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#0F766E] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
               🎧
             </div>
-            <div>
-              <div className="font-bold text-sm text-[#0F172A]">Listen &amp; Read</div>
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+                <span className="truncate">Listen &amp; Read</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#0F766E] shrink-0" />
+              </div>
               <div className="text-xs text-[#64748B]">Normal &amp; Slow Voice</div>
             </div>
-          </div>
-          <div className="bg-white rounded-xl border border-[#DCE4F0] p-3.5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#DC4C46] text-white flex items-center justify-center text-lg shrink-0">
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleQuickJump('skills', 'speaking', 'Opening Speaking Mic and Writing Studio!')}
+            className="spring-btn group bg-white hover:bg-[#FEF2F2] rounded-xl border border-[#DCE4F0] hover:border-[#DC4C46] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#DC4C46] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
               🎤
             </div>
-            <div>
-              <div className="font-bold text-sm text-[#0F172A]">Speak &amp; Write</div>
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+                <span className="truncate">Speak &amp; Write</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#DC4C46] shrink-0" />
+              </div>
               <div className="text-xs text-[#64748B]">Live Mic &amp; Essays</div>
             </div>
-          </div>
-          <div className="bg-white rounded-xl border border-[#DCE4F0] p-3.5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-lg shrink-0">
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleQuickJump('quiz', undefined, 'Opening Quick Quiz!')}
+            className="spring-btn group bg-white hover:bg-[#FFFBEB] rounded-xl border border-[#DCE4F0] hover:border-[#D97706] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
               📝
             </div>
-            <div>
-              <div className="font-bold text-sm text-[#0F172A]">Quizzes &amp; Map</div>
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+                <span className="truncate">Quizzes &amp; Map</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+              </div>
               <div className="text-xs text-[#64748B]">Stars &amp; Report</div>
             </div>
-          </div>
+          </button>
         </section>
       </main>
     </div>

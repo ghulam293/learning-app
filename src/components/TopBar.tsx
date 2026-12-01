@@ -188,24 +188,23 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="hidden md:inline">عربي</span>
           </button>
 
-          {/* Dark Mode for Grades 7–9 */}
-          {tier === 'scholar' && (
-            <button
-              type="button"
-              onClick={() => {
-                playTap();
-                onToggleDarkMode();
-              }}
-              aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
-                darkMode
-                  ? 'bg-[#F59E0B] border-[#F59E0B] text-[#0F172A]'
-                  : 'bg-[#162D59] border-[#162D59] text-[#FDE68A]'
-              }`}
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          )}
+          {/* Global Dark / Light Theme Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onToggleDarkMode();
+            }}
+            title={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+            aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
+              darkMode
+                ? 'bg-[#C9972C] border-[#C9972C] text-[#0E1D36]'
+                : 'bg-[#132645] border-[#132645] text-[#F3D58D]'
+            }`}
+          >
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
 
           {/* Mute Toggle */}
           <button

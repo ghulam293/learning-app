@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Flame,
+  Moon,
   PlayCircle,
   Star,
+  Sun,
   Volume2,
 } from 'lucide-react';
 import { ExactGrade, GradeTier, OutfitId, SkillMode, TabId } from '../types';
@@ -17,6 +19,8 @@ interface GradeSelectorProps {
   streak: number;
   overallPct?: number;
   outfit: OutfitId;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
   lastExactGrade: ExactGrade | null;
   onSelectTier: (
     tier: GradeTier,
@@ -92,6 +96,8 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
   stars,
   streak,
   overallPct = 0,
+  darkMode = false,
+  onToggleDarkMode,
   lastExactGrade,
   onSelectTier,
 }) => {
@@ -122,11 +128,17 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
       {/* Timeless Classical Academy Header Bar */}
-      <header className="bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E2DACB] sticky top-0 z-30">
+      <header
+        className={`backdrop-blur-md border-b sticky top-0 z-30 transition-colors ${
+          darkMode
+            ? 'bg-[#0E182B]/95 border-slate-800 text-white'
+            : 'bg-[#FDFBF7]/95 border-[#E2DACB] text-[#1C2434]'
+        }`}
+      >
         <div className="h-[3px] w-full bg-gradient-to-r from-[#8F1D21] via-[#C9972C] to-[#132645]" />
-        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-full bg-[#09090B] ring-2 ring-[#C9972C] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#09090B] ring-2 ring-[#C9972C] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 src="/images/school-logo.jpg"
                 alt="International Pioneers School Logo"
@@ -134,10 +146,18 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <div className="font-serif-classic font-bold text-sm sm:text-lg text-[#132645] tracking-tight leading-tight truncate">
+              <div
+                className={`font-serif-classic font-bold text-sm sm:text-lg tracking-tight leading-tight truncate ${
+                  darkMode ? 'text-white' : 'text-[#132645]'
+                }`}
+              >
                 International Pioneers School
               </div>
-              <div className="text-[10px] sm:text-[11px] font-bold text-[#8F1D21] tracking-[0.12em] uppercase truncate">
+              <div
+                className={`text-[10px] sm:text-[11px] font-bold tracking-[0.12em] uppercase truncate ${
+                  darkMode ? 'text-[#E6C577]' : 'text-[#8F1D21]'
+                }`}
+              >
                 Leading Through Knowledge • KG1 – Grade 9
               </div>
             </div>
@@ -148,6 +168,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               stars={stars}
               streak={streak}
               overallPct={overallPct}
+              darkMode={darkMode}
               onNavigate={(action) => {
                 onSelectTier(
                   action.tier || quickGradeEntry.tier,
@@ -157,11 +178,36 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                 );
               }}
             />
+
+            {/* Theme Change Icon (Light / Dark Mode) */}
+            {onToggleDarkMode && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onToggleDarkMode();
+                }}
+                title={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+                aria-label={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+                className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
+                  darkMode
+                    ? 'bg-[#C9972C] border-[#C9972C] text-[#0E1D36]'
+                    : 'bg-[#132645] border-[#132645] text-[#F3D58D]'
+                }`}
+              >
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Progress Report and Oman Map!')}
               title="Open Progress Report & Stars"
-              className="spring-btn flex items-center gap-1 px-2.5 sm:px-3 h-10 rounded-xl bg-[#FDF6E7] border border-[#DFC793] text-[#8B6215] font-bold text-xs sm:text-sm cursor-pointer"
+              className={`spring-btn hidden sm:flex items-center gap-1 px-2.5 sm:px-3 h-10 rounded-xl border font-bold text-xs sm:text-sm cursor-pointer ${
+                darkMode
+                  ? 'bg-[#C9972C]/20 border-[#C9972C]/45 text-[#F3D58D]'
+                  : 'bg-[#FDF6E7] border-[#DFC793] text-[#8B6215]'
+              }`}
             >
               <Star className="w-4 h-4 fill-[#C9972C] text-[#C9972C]" />
               <span>{stars}</span>
@@ -170,7 +216,11 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Learning Streak and Report!')}
               title="Open Learning Streak & Report"
-              className="spring-btn hidden md:flex items-center gap-1.5 px-3 h-10 rounded-xl bg-[#FAF0F0] border border-[#E5C0C2] text-[#8F1D21] font-bold text-sm cursor-pointer"
+              className={`spring-btn hidden md:flex items-center gap-1.5 px-3 h-10 rounded-xl border font-bold text-sm cursor-pointer ${
+                darkMode
+                  ? 'bg-[#8F1D21]/30 border-[#8F1D21]/60 text-[#FCA5A5]'
+                  : 'bg-[#FAF0F0] border-[#E5C0C2] text-[#8F1D21]'
+              }`}
             >
               <Flame className="w-4 h-4 fill-current" />
               <span>{streak}d</span>
@@ -265,13 +315,23 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
         </motion.section>
 
         {/* Classical Pick Your Grade Card (Zero Line-Wrap on Mobile!) */}
-        <section className="bg-[#FDFBF7] rounded-2xl border border-[#E2DACB] shadow-classic p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#EDE6D8]">
+        <section
+          className={`rounded-2xl border shadow-classic p-5 sm:p-6 transition-colors ${
+            darkMode
+              ? 'bg-[#152036] border-slate-700 text-white'
+              : 'bg-[#FDFBF7] border-[#E2DACB] text-[#1C2434]'
+          }`}
+        >
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b ${
+              darkMode ? 'border-slate-700' : 'border-[#EDE6D8]'
+            }`}
+          >
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F1D21]">
+              <div className={`text-[10px] font-bold uppercase tracking-[0.16em] ${darkMode ? 'text-[#E6C577]' : 'text-[#8F1D21]'}`}>
                 Academic Directory
               </div>
-              <h2 className="font-serif-classic font-bold text-xl text-[#132645] mt-0.5">
+              <h2 className={`font-serif-classic font-bold text-xl mt-0.5 ${darkMode ? 'text-white' : 'text-[#132645]'}`}>
                 Pick Your Grade
               </h2>
             </div>
@@ -295,13 +355,19 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                 item.tier === 'little'
                   ? isRecent
                     ? 'bg-[#A97618] text-white border-[#A97618] shadow-sm'
+                    : darkMode
+                    ? 'bg-[#0E182B] text-slate-100 border-slate-700 border-l-[3px] border-l-[#C9972C] hover:bg-slate-800'
                     : 'bg-white text-[#1C2434] border-[#E5DAC5] border-l-[3px] border-l-[#B8862B] hover:bg-[#FDF6E7]'
                   : item.tier === 'junior'
                   ? isRecent
                     ? 'bg-[#1A5E56] text-white border-[#1A5E56] shadow-sm'
+                    : darkMode
+                    ? 'bg-[#0E182B] text-slate-100 border-slate-700 border-l-[3px] border-l-[#14B8A6] hover:bg-slate-800'
                     : 'bg-white text-[#1C2434] border-[#DCE7E4] border-l-[3px] border-l-[#1A5E56] hover:bg-[#EDF7F5]'
                   : isRecent
-                  ? 'bg-[#132645] text-white border-[#132645] shadow-sm'
+                  ? 'bg-[#132645] text-white border-[#C9972C] shadow-sm'
+                  : darkMode
+                  ? 'bg-[#0E182B] text-slate-100 border-slate-700 border-l-[3px] border-l-[#60A5FA] hover:bg-slate-800'
                   : 'bg-white text-[#1C2434] border-[#D8DFEC] border-l-[3px] border-l-[#132645] hover:bg-[#EEF2F9]';
 
               return (
@@ -330,7 +396,11 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               onKeyDown={(e) =>
                 e.key === 'Enter' && handlePick(card.tier, card.defaultGrade)
               }
-              className="group bg-[#FDFBF7] rounded-2xl border border-[#E2DACB] shadow-classic overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-elevated hover:-translate-y-0.5 transition-all"
+              className={`group rounded-2xl border shadow-classic overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-elevated hover:-translate-y-0.5 transition-all ${
+                darkMode
+                  ? 'bg-[#152036] border-slate-700 text-white'
+                  : 'bg-[#FDFBF7] border-[#E2DACB] text-[#1C2434]'
+              }`}
             >
               <div>
                 <div className={`h-[3px] w-full ${card.accentLine}`} />
@@ -380,7 +450,11 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                   {card.chips.map((chip) => (
                     <span
                       key={chip}
-                      className="px-2.5 py-1 rounded-md bg-white border border-[#E6DFD1] text-xs font-semibold text-[#334155]"
+                      className={`px-2.5 py-1 rounded-md border text-xs font-semibold ${
+                        darkMode
+                          ? 'bg-[#0E182B] border-slate-700 text-slate-200'
+                          : 'bg-white border-[#E6DFD1] text-[#334155]'
+                      }`}
                     >
                       {chip}
                     </span>
@@ -402,73 +476,64 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
 
         {/* Classical 4-Feature Interactive Quick-Launch Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <button
-            type="button"
-            onClick={() => handleQuickJump('watch', undefined, 'Opening Video Courses!')}
-            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#132645] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#132645] text-white flex items-center justify-center text-lg shrink-0">
-              🎬
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
-                <span className="truncate">Video Courses</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#132645] shrink-0" />
+          {[
+            {
+              title: 'Video Courses',
+              sub: '3 Lectures / Stage',
+              emoji: '🎬',
+              bg: 'bg-[#132645]',
+              accent: 'text-[#132645]',
+              onClick: () => handleQuickJump('watch', undefined, 'Opening Video Courses!'),
+            },
+            {
+              title: 'Listen & Read',
+              sub: 'Normal & Slow Voice',
+              emoji: '🎧',
+              bg: 'bg-[#1A5E56]',
+              accent: 'text-[#1A5E56]',
+              onClick: () => handleQuickJump('skills', 'listening', 'Opening Listening and Reading Studio!'),
+            },
+            {
+              title: 'Speak & Write',
+              sub: 'Live Mic & Essays',
+              emoji: '🎤',
+              bg: 'bg-[#8F1D21]',
+              accent: 'text-[#8F1D21]',
+              onClick: () => handleQuickJump('skills', 'speaking', 'Opening Speaking Mic and Writing Studio!'),
+            },
+            {
+              title: 'Quizzes & Map',
+              sub: 'Stars & Report',
+              emoji: '📝',
+              bg: 'bg-[#A97618]',
+              accent: 'text-[#A97618]',
+              onClick: () => handleQuickJump('quiz', undefined, 'Opening Quick Quiz!'),
+            },
+          ].map((card) => (
+            <button
+              key={card.title}
+              type="button"
+              onClick={card.onClick}
+              className={`spring-btn group rounded-xl border shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer transition-colors ${
+                darkMode
+                  ? 'bg-[#152036] border-slate-700 hover:border-[#C9972C] text-white'
+                  : 'bg-[#FDFBF7] hover:bg-white border-[#E2DACB] hover:border-[#132645] text-[#132645]'
+              }`}
+            >
+              <div className={`w-10 h-10 rounded-lg ${card.bg} text-white flex items-center justify-center text-lg shrink-0`}>
+                {card.emoji}
               </div>
-              <div className="text-[11px] font-medium text-[#5B6475]">3 Lectures / Stage</div>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickJump('skills', 'listening', 'Opening Listening and Reading Studio!')}
-            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#1A5E56] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#1A5E56] text-white flex items-center justify-center text-lg shrink-0">
-              🎧
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
-                <span className="truncate">Listen &amp; Read</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#1A5E56] shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="font-serif-classic font-bold text-sm flex items-center justify-between gap-1">
+                  <span className="truncate">{card.title}</span>
+                  <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${darkMode ? 'text-[#E6C577]' : card.accent}`} />
+                </div>
+                <div className={`text-[11px] font-medium ${darkMode ? 'text-slate-400' : 'text-[#5B6475]'}`}>
+                  {card.sub}
+                </div>
               </div>
-              <div className="text-[11px] font-medium text-[#5B6475]">Normal &amp; Slow Voice</div>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickJump('skills', 'speaking', 'Opening Speaking Mic and Writing Studio!')}
-            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#8F1D21] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#8F1D21] text-white flex items-center justify-center text-lg shrink-0">
-              🎤
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
-                <span className="truncate">Speak &amp; Write</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#8F1D21] shrink-0" />
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6475]">Live Mic &amp; Essays</div>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleQuickJump('quiz', undefined, 'Opening Quick Quiz!')}
-            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#A97618] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#A97618] text-white flex items-center justify-center text-lg shrink-0">
-              📝
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
-                <span className="truncate">Quizzes &amp; Map</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#A97618] shrink-0" />
-              </div>
-              <div className="text-[11px] font-medium text-[#5B6475]">Stars &amp; Report</div>
-            </div>
-          </button>
+            </button>
+          ))}
         </section>
       </main>
     </div>

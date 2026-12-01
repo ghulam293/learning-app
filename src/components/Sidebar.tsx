@@ -331,26 +331,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span>{muted ? 'MUTED' : 'ON'}</span>
             </button>
 
-            {tier === 'scholar' && (
-              <button
-                type="button"
-                onClick={() => {
-                  playTap();
-                  onToggleDarkMode();
-                }}
-                className={`w-full px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-between cursor-pointer transition-colors ${
-                  darkMode
-                    ? 'bg-[#152036] border-[#C9972C]/50 text-[#F3D58D]'
-                    : 'bg-white border-[#E2DACB] text-[#132645]'
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  Study Theme
-                </span>
-                <span>{darkMode ? 'DARK' : 'LIGHT'}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onToggleDarkMode();
+              }}
+              className={`w-full px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-between cursor-pointer transition-colors ${
+                darkMode
+                  ? 'bg-[#152036] border-[#C9972C]/60 text-[#F3D58D]'
+                  : 'bg-white border-[#E2DACB] text-[#132645] hover:bg-[#F3EEE3]'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                {darkMode ? <Sun className="w-4 h-4 text-[#F3D58D]" /> : <Moon className="w-4 h-4 text-[#132645]" />}
+                Theme Mode
+              </span>
+              <span>{darkMode ? 'DARK' : 'LIGHT'}</span>
+            </button>
           </div>
         </div>
       </div>

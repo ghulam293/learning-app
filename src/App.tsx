@@ -51,6 +51,7 @@ interface SavedProgress {
   outfit: OutfitId;
   lastExactGrade: ExactGrade | null;
   showArabic: boolean;
+  darkMode: boolean;
   completedLessons: string[];
   completedSkills: SkillMode[];
   completedSkillIds: string[];
@@ -65,6 +66,7 @@ const DEFAULT_SAVED: SavedProgress = {
   outfit: 'kuma',
   lastExactGrade: null,
   showArabic: true,
+  darkMode: false,
   completedLessons: [],
   completedSkills: [],
   completedSkillIds: [],
@@ -87,6 +89,7 @@ function loadSavedProgress(): SavedProgress {
         outfit: parsed.outfit || 'kuma',
         lastExactGrade: parsed.lastExactGrade || null,
         showArabic: typeof parsed.showArabic === 'boolean' ? parsed.showArabic : true,
+        darkMode: typeof parsed.darkMode === 'boolean' ? parsed.darkMode : false,
         completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
         completedSkills: Array.isArray(parsed.completedSkills) ? parsed.completedSkills : [],
         completedSkillIds: Array.isArray(parsed.completedSkillIds) ? parsed.completedSkillIds : [],
@@ -108,7 +111,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('watch');
   const [activeSkillMode, setActiveSkillMode] = useState<SkillMode>('listening');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
   const [muted, setMuted] = useState(!isSoundEnabled());
   const [toast, setToast] = useState<StarToast | null>(null);
 
@@ -120,11 +122,10 @@ export default function App() {
     }
   }, [saved]);
 
-  useEffect(() => {
-    if (selectedTier !== 'scholar' && darkMode) {
-      setDarkMode(false);
-    }
-  }, [selectedTier, darkMode]);
+  const darkMode = saved.darkMode;
+  const handleToggleDarkMode = () => {
+    setSaved((prev) => ({ ...prev, darkMode: !prev.darkMode }));
+  };
 
   const handleEarnStars = useCallback((amount: number, reason: string) => {
     setSaved((prev) => ({ ...prev, stars: prev.stars + amount }));
@@ -201,7 +202,7 @@ export default function App() {
     setSaved((prev) => ({ ...prev, outfit }));
   };
 
-  const isScholarDark = selectedTier === 'scholar' && darkMode;
+  const isDark = darkMode;
 
   const progressSummary = useMemo(() => {
     return computeTierProgress(selectedTier || 'junior', saved);
@@ -286,10 +287,10 @@ export default function App() {
   return (
     <div
       className={`min-h-screen relative transition-colors duration-300 ${
-        isScholarDark ? 'bg-[#0B1324] text-white' : 'bg-[#F8F5EE] text-[#1C2434]'
+        isDark ? 'bg-[#0B1324] text-white' : 'bg-[#F8F5EE] text-[#1C2434]'
       }`}
     >
-      <AmbientSky darkMode={isScholarDark} />
+      <AmbientSky darkMode={isDark} />
 
       {/* Crisp Golden Star Reward Notification */}
       <AnimatePresence>
@@ -325,6 +326,8 @@ export default function App() {
               streak={saved.streak}
               overallPct={progressSummary.overallPct}
               outfit={saved.outfit}
+              darkMode={isDark}
+              onToggleDarkMode={handleToggleDarkMode}
               lastExactGrade={saved.lastExactGrade}
               onSelectTier={(tier, pickedGrade, initialTab = 'watch', initialSkill) => {
                 setSelectedTier(tier);
@@ -356,7 +359,7 @@ export default function App() {
               activeSkillMode={activeSkillMode}
               stars={saved.stars}
               streak={saved.streak}
-              darkMode={isScholarDark}
+              darkMode={isDark}
               muted={muted}
               showArabic={saved.showArabic}
               mobileOpen={mobileMenuOpen}
@@ -369,7 +372,7 @@ export default function App() {
               }}
               onToggleArabic={handleToggleArabic}
               onToggleMute={handleToggleMute}
-              onToggleDarkMode={() => setDarkMode((d) => !d)}
+              onToggleDarkMode={handleToggleDarkMode}
               onBackHome={() => {
                 setMobileMenuOpen(false);
                 setSelectedTier(null);
@@ -383,7 +386,7 @@ export default function App() {
               stars={saved.stars}
               streak={saved.streak}
               overallPct={progressSummary.overallPct}
-              darkMode={isScholarDark}
+              darkMode={isDark}
               muted={muted}
               showArabic={saved.showArabic}
               onOpenMenu={() => setMobileMenuOpen(true)}
@@ -398,7 +401,7 @@ export default function App() {
                 setActiveTab(action.tab);
               }}
               onToggleArabic={handleToggleArabic}
-              onToggleDarkMode={() => setDarkMode((d) => !d)}
+              onToggleDarkMode={handleToggleDarkMode}
               onToggleMute={handleToggleMute}
               onBackHome={() => setSelectedTier(null)}
             />
@@ -407,7 +410,7 @@ export default function App() {
               {/* Tablet Horizontal 5-Step Bar (hidden on phone where BottomDock is active, and hidden on laptop where Left Sidebar is visible) */}
               <div
                 className={`no-print hidden sm:grid lg:hidden sm:grid-cols-5 gap-1.5 rounded-2xl p-1.5 border ${
-                  isScholarDark
+                  isDark
                     ? 'bg-[#152036] border-slate-700/80'
                     : 'bg-white border-[#DCE4F0] shadow-classic'
                 }`}
@@ -427,10 +430,10 @@ export default function App() {
                         isCurrent
                           ? step.activeBg
                           : step.done
-                          ? isScholarDark
+                          ? isDark
                             ? 'bg-[#0F766E]/20 text-[#5EEAD4] hover:bg-[#0F766E]/30'
                             : 'bg-[#CCFBF1]/70 text-[#0F766E] hover:bg-[#CCFBF1]'
-                          : isScholarDark
+                          : isDark
                           ? 'text-slate-300 hover:bg-slate-800'
                           : 'text-[#475569] hover:bg-[#F1F5F9]'
                       }`}
@@ -450,7 +453,7 @@ export default function App() {
               {selectedTier === 'scholar' ? (
                 <div
                   className={`rounded-2xl px-4 py-3.5 border flex flex-wrap items-center justify-between gap-3 ${
-                    isScholarDark
+                    isDark
                       ? 'bg-gradient-to-r from-[#152036] to-[#132C3F] border-slate-700 text-white'
                       : 'bg-gradient-to-r from-[#162D59] to-[#1E447E] border-[#162D59] text-white shadow-classic'
                   }`}
@@ -484,7 +487,7 @@ export default function App() {
                   <MascotCoachBanner
                     message={coachPrompt.msg}
                     outfit={saved.outfit}
-                    darkMode={false}
+                    darkMode={isDark}
                   />
                 )
               )}
@@ -509,7 +512,7 @@ export default function App() {
                       <WatchAndLearn
                         tier={selectedTier}
                         outfit={saved.outfit}
-                        darkMode={isScholarDark}
+                        darkMode={isDark}
                         showArabic={saved.showArabic}
                         completedLessons={saved.completedLessons}
                         onCompleteLesson={handleCompleteLesson}
@@ -520,7 +523,7 @@ export default function App() {
                       <SkillsStudio
                         tier={selectedTier}
                         outfit={saved.outfit}
-                        darkMode={isScholarDark}
+                        darkMode={isDark}
                         showArabic={saved.showArabic}
                         initialMode={activeSkillMode}
                         onModeChange={setActiveSkillMode}
@@ -533,7 +536,7 @@ export default function App() {
                       <PlayZone
                         tier={selectedTier}
                         outfit={saved.outfit}
-                        darkMode={isScholarDark}
+                        darkMode={isDark}
                         showArabic={saved.showArabic}
                         onCompleteGame={handleCompleteGame}
                         onEarnStars={handleEarnStars}
@@ -543,7 +546,7 @@ export default function App() {
                       <QuickQuiz
                         tier={selectedTier}
                         outfit={saved.outfit}
-                        darkMode={isScholarDark}
+                        darkMode={isDark}
                         onCompleteQuiz={handleCompleteQuiz}
                         onEarnStars={handleEarnStars}
                       />
@@ -555,7 +558,7 @@ export default function App() {
                         stars={saved.stars}
                         streak={saved.streak}
                         outfit={saved.outfit}
-                        darkMode={isScholarDark}
+                        darkMode={isDark}
                         showArabic={saved.showArabic}
                         progressSummary={progressSummary}
                         onJumpTab={setActiveTab}
@@ -571,7 +574,7 @@ export default function App() {
             <BottomDock
               activeTab={activeTab}
               tier={selectedTier}
-              darkMode={isScholarDark}
+              darkMode={isDark}
               onSelectTab={setActiveTab}
             />
             </div>

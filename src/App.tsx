@@ -284,7 +284,7 @@ export default function App() {
   return (
     <div
       className={`min-h-screen relative transition-colors duration-300 ${
-        isScholarDark ? 'bg-[#0B1324] text-white' : 'bg-[#F3F6FB] text-[#0F172A]'
+        isScholarDark ? 'bg-[#0B1324] text-white' : 'bg-[#F8F5EE] text-[#1C2434]'
       }`}
     >
       <AmbientSky darkMode={isScholarDark} />

@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --canvas: #F3F6FB;
-    --navy: #162D59;
-    --navy-light: #234685;
-    --teal: #0D9488;
-    --gold: #D97706;
-    --coral: #DC4C46;
-    --ink: #0F172A;
-    --muted: #475569;
-    --border: #DCE4F0;
+    --canvas: #F8F5EE;
+    --navy: #132645;
+    --navy-light: #1E3A68;
+    --teal: #1A5E56;
+    --gold: #B8862B;
+    --coral: #8F1D21;
+    --ink: #1C2434;
+    --muted: #5B6475;
+    --border: #E2DACB;
   }
 
   html, body {
@@ -23,7 +23,7 @@
 }
 
 .font-serif-classic {
-  font-family: 'Merriweather', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
 }
 
 .font-display {
@@ -34,22 +34,22 @@
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-/* Rich Hero Academy Gradient */
+/* Classical Oxford-Navy & Heritage Gold Gradient */
 .bg-academy-hero {
-  background: linear-gradient(135deg, #102447 0%, #1B3B72 55%, #115E63 100%);
+  background: linear-gradient(135deg, #0E1D36 0%, #162E54 60%, #1B3966 100%);
 }
 
-/* Premium Layered Surface Shadows */
+/* Refined Editorial Paper Elevation */
 .shadow-classic {
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.05),
-    0 10px 28px -12px rgba(22, 45, 89, 0.14);
+    0 1px 2px rgba(19, 38, 69, 0.05),
+    0 8px 24px -14px rgba(19, 38, 69, 0.14);
 }
 
 .shadow-elevated {
   box-shadow:
-    0 4px 10px -2px rgba(15, 23, 42, 0.08),
-    0 20px 40px -16px rgba(22, 45, 89, 0.2);
+    0 4px 12px -2px rgba(19, 38, 69, 0.08),
+    0 20px 38px -18px rgba(19, 38, 69, 0.22);
 }
 
 .shadow-float,

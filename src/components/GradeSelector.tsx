@@ -3,14 +3,12 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Flame,
-  GraduationCap,
   PlayCircle,
   Star,
   Volume2,
 } from 'lucide-react';
 import { ExactGrade, GradeTier, OutfitId, SkillMode, TabId } from '../types';
 import { EXACT_GRADES, GRADE_TIERS } from '../data/curriculum';
-import { SalemMascot, SaraMascot } from './SalemMascot';
 import { playPop, playTap, speakText } from '../utils/sound';
 
 interface GradeSelectorProps {
@@ -36,6 +34,7 @@ const LEVEL_CARDS: {
   overlayBg: string;
   badgeClass: string;
   btnClass: string;
+  accentLine: string;
   emoji: string;
   chips: string[];
   voiceText: string;
@@ -47,9 +46,10 @@ const LEVEL_CARDS: {
     title: 'Little Explorers',
     tagline: 'Phonics & First Words',
     image: '/images/scene-oasis.jpg',
-    overlayBg: 'from-[#92400E]/85 via-[#B45309]/50 to-[#162D59]/30',
-    badgeClass: 'bg-black/35 backdrop-blur-md text-white border border-white/30',
-    btnClass: 'bg-[#D97706] hover:bg-[#B45309] text-white',
+    overlayBg: 'from-[#132645]/85 via-[#132645]/35 to-transparent',
+    badgeClass: 'bg-[#0E1D36]/75 backdrop-blur-md text-[#F3D58D] border border-[#C9972C]/50',
+    btnClass: 'bg-[#A97618] hover:bg-[#8E6212] text-white',
+    accentLine: 'bg-[#B8862B]',
     emoji: '🌴',
     chips: ['🔊 Slow Audio', '🫧 Phonics', '🎤 Speak'],
     voiceText: 'Little Explorers, KG1 to Grade 2! Fun sounds, words, and stories.',
@@ -61,9 +61,10 @@ const LEVEL_CARDS: {
     title: 'Junior Adventurers',
     tagline: 'Stories & Grammar',
     image: '/images/scene-harbour.jpg',
-    overlayBg: 'from-[#0F4C5C]/85 via-[#0F766E]/50 to-[#0F172A]/25',
-    badgeClass: 'bg-black/35 backdrop-blur-md text-white border border-white/30',
-    btnClass: 'bg-[#0F766E] hover:bg-[#115E59] text-white',
+    overlayBg: 'from-[#132645]/85 via-[#132645]/35 to-transparent',
+    badgeClass: 'bg-[#0E1D36]/75 backdrop-blur-md text-[#A7F3D0] border border-[#1A5E56]/60',
+    btnClass: 'bg-[#1A5E56] hover:bg-[#134842] text-white',
+    accentLine: 'bg-[#1A5E56]',
     emoji: '⛵',
     chips: ['📖 Stories', '⛵ Sentences', '🎧 Listen'],
     voiceText: 'Junior Adventurers, Grades 3 to 6! Stories, grammar, and speaking.',
@@ -75,9 +76,10 @@ const LEVEL_CARDS: {
     title: 'Young Scholars',
     tagline: 'Reading & Exam Prep',
     image: '/images/scene-fort.jpg',
-    overlayBg: 'from-[#102447]/90 via-[#162D59]/55 to-[#0F172A]/25',
-    badgeClass: 'bg-black/35 backdrop-blur-md text-white border border-white/30',
-    btnClass: 'bg-[#162D59] hover:bg-[#0F2042] text-white',
+    overlayBg: 'from-[#132645]/88 via-[#132645]/40 to-transparent',
+    badgeClass: 'bg-[#0E1D36]/80 backdrop-blur-md text-[#F3D58D] border border-[#C9972C]/50',
+    btnClass: 'bg-[#132645] hover:bg-[#0C1930] text-white',
+    accentLine: 'bg-[#8F1D21]',
     emoji: '🏰',
     chips: ['📝 Exam Prep', '🎤 Fluency', '🌙 Dark Mode'],
     voiceText: 'Young Scholars, Grades 7 to 9! Reading, essays, and exam prep.',
@@ -87,7 +89,6 @@ const LEVEL_CARDS: {
 export const GradeSelector: React.FC<GradeSelectorProps> = ({
   stars,
   streak,
-  outfit,
   lastExactGrade,
   onSelectTier,
 }) => {
@@ -117,12 +118,12 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
 
   return (
     <div className="relative z-10 min-h-screen flex flex-col">
-      {/* Prestige IPS Crimson-Gold-Navy Top Bar */}
-      <header className="bg-white/95 backdrop-blur-md border-b border-[#DCE4F0] sticky top-0 z-30 shadow-xs">
-        <div className="h-1 w-full bg-gradient-to-r from-[#B91C1C] via-[#F59E0B] to-[#162D59]" />
-        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3">
+      {/* Timeless Classical Academy Header Bar */}
+      <header className="bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E2DACB] sticky top-0 z-30">
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#8F1D21] via-[#C9972C] to-[#132645]" />
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-full bg-[#09090B] ring-2 ring-[#D97706] shadow-[0_2px_10px_rgba(217,119,6,0.32)] overflow-hidden shrink-0 flex items-center justify-center">
+            <div className="w-11 h-11 rounded-full bg-[#09090B] ring-2 ring-[#C9972C] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 src="/images/school-logo.jpg"
                 alt="International Pioneers School Logo"
@@ -130,10 +131,10 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <div className="font-serif-classic font-bold text-sm sm:text-lg text-[#162D59] leading-tight truncate">
+              <div className="font-serif-classic font-bold text-sm sm:text-lg text-[#132645] tracking-tight leading-tight truncate">
                 International Pioneers School
               </div>
-              <div className="text-[10px] sm:text-[11px] font-extrabold text-[#B91C1C] tracking-wide uppercase truncate">
+              <div className="text-[10px] sm:text-[11px] font-bold text-[#8F1D21] tracking-[0.12em] uppercase truncate">
                 Leading Through Knowledge • KG1 – Grade 9
               </div>
             </div>
@@ -144,16 +145,16 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Progress Report and Oman Map!')}
               title="Open Progress Report & Stars"
-              className="spring-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A]/70 border border-[#F59E0B]/50 text-[#92400E] font-extrabold text-xs sm:text-sm shadow-xs cursor-pointer"
+              className="spring-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FDF6E7] border border-[#DFC793] text-[#8B6215] font-bold text-xs sm:text-sm cursor-pointer"
             >
-              <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
+              <Star className="w-4 h-4 fill-[#C9972C] text-[#C9972C]" />
               <span>{stars}</span>
             </button>
             <button
               type="button"
               onClick={() => handleQuickJump('journey', undefined, 'Opening your Learning Streak and Report!')}
               title="Open Learning Streak & Report"
-              className="spring-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEE2E2]/80 border border-[#EF4444]/30 text-[#B91C1C] font-bold text-sm cursor-pointer"
+              className="spring-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF0F0] border border-[#E5C0C2] text-[#8F1D21] font-bold text-sm cursor-pointer"
             >
               <Flame className="w-4 h-4 fill-current" />
               <span>{streak}d</span>
@@ -162,78 +163,70 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
         </div>
       </header>
 
-      <main className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6 flex-1">
-        {/* Flagship 2-Panel Prestige Hero: Crisp Content Left + Unobstructed HD School Photo Right */}
+      <main className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-7 flex-1">
+        {/* Classical 2-Panel Heritage Hero Showcase */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28 }}
-          className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-elevated border border-[#DCE4F0] bg-[#102347] grid grid-cols-1 lg:grid-cols-12"
+          className="rounded-2xl overflow-hidden shadow-elevated border border-[#D8CEBC] ring-1 ring-[#C9972C]/25 bg-[#10213D] grid grid-cols-1 lg:grid-cols-12"
         >
-          {/* RIGHT ON LAPTOP / TOP ON MOBILE: Unobstructed Crystal-Clear HD School Photo */}
-          <div className="relative h-56 sm:h-72 lg:h-auto lg:min-h-[340px] lg:col-span-7 lg:order-2 overflow-hidden bg-[#0F172A]">
+          {/* Unobstructed HD Campus Photograph */}
+          <div className="relative h-56 sm:h-72 lg:h-auto lg:min-h-[340px] lg:col-span-7 lg:order-2 overflow-hidden bg-[#0E1D36]">
             <img
               src="/images/school-campus.jpg"
               alt="Rowad Al-Ilm Al-Dowaliyah — International Pioneers School Campus"
-              className="w-full h-full object-cover object-center contrast-[1.06] saturate-[1.08]"
+              className="w-full h-full object-cover object-center contrast-[1.05] saturate-[1.04]"
             />
-            {/* Ultra-subtle bottom edge vignette only — keeps school sign & Omani flag 100% sharp & bright */}
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#09152B]/80 via-[#09152B]/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B162A]/85 via-[#0B162A]/25 to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/25 text-white text-xs font-bold shadow">
+              <span className="px-3 py-1 rounded-md bg-[#0E1D36]/80 backdrop-blur-md border border-[#C9972C]/45 text-[#F8F5EE] text-xs font-semibold tracking-wide">
                 Rowad Al-Ilm Al-Dowaliyah • IPS
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0F766E]/90 backdrop-blur-md text-white text-xs font-bold shadow">
-                ✓ CEFR Pre-A1 to B1
+              <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-md bg-[#1A5E56]/90 border border-white/20 text-white text-xs font-semibold">
+                CEFR Pre-A1 – B1
               </span>
             </div>
           </div>
 
-          {/* LEFT ON LAPTOP / BOTTOM ON MOBILE: Prestige Royal Navy & Gold Welcome Panel */}
-          <div className="relative lg:col-span-5 lg:order-1 p-5 sm:p-7 lg:p-8 flex flex-col justify-between bg-gradient-to-br from-[#0F2142] via-[#162D59] to-[#1C3564] text-white">
-            {/* Subtle warm gold radial accent */}
-            <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#F59E0B]/15 blur-3xl pointer-events-none" />
-
-            <div className="relative">
-              {/* Official IPS Crest Medallion + Mascots Strip */}
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-14 h-14 rounded-full bg-[#09090B] ring-2 ring-[#F59E0B] shadow-[0_0_22px_rgba(245,158,11,0.35)] overflow-hidden shrink-0 flex items-center justify-center">
-                    <img
-                      src="/images/school-logo.jpg"
-                      alt="IPS Crest"
-                      className="w-full h-full object-contain p-1"
-                    />
-                  </div>
-                  <div>
-                    <div className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#FDE68A]">
-                      <GraduationCap className="w-3.5 h-3.5" /> IPS English Portal
-                    </div>
-                    <div className="text-xs text-slate-200 font-semibold">
-                      KG1 to Grade 9
-                    </div>
-                  </div>
+          {/* Classical Oxford Navy & Antique Gold Welcome Panel */}
+          <div className="relative lg:col-span-5 lg:order-1 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#0E1D36] via-[#132645] to-[#1A335C] text-white border-t lg:border-t-0 lg:border-r border-[#C9972C]/35">
+            <div>
+              {/* Centered/Balanced Official School Crest Header */}
+              <div className="flex items-center gap-3.5 mb-5">
+                <div className="w-15 h-15 rounded-full bg-[#09090B] ring-2 ring-[#C9972C] shadow-[0_0_20px_rgba(201,151,44,0.3)] overflow-hidden shrink-0 flex items-center justify-center">
+                  <img
+                    src="/images/school-logo.jpg"
+                    alt="IPS Official Crest"
+                    className="w-full h-full object-contain p-1"
+                  />
                 </div>
-
-                <div className="flex items-end -space-x-3 bg-white/10 border border-white/15 rounded-xl px-2 py-1">
-                  <SalemMascot outfit={outfit} mood="happy" size={44} floating={false} />
-                  <SaraMascot size={38} />
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E6C577]">
+                    IPS English Academy
+                  </div>
+                  <div className="font-serif-classic text-sm text-[#F8F5EE]/90 mt-0.5">
+                    KG1 to Grade 9 Portal
+                  </div>
                 </div>
               </div>
 
-              <h1 className="font-serif-classic font-bold text-2xl sm:text-3xl lg:text-[32px] text-white leading-tight">
+              {/* Classical Thin Gold Ornamental Divider */}
+              <div className="h-[1px] w-20 bg-gradient-to-r from-[#C9972C] to-transparent mb-4" />
+
+              <h1 className="font-serif-classic font-bold text-3xl sm:text-4xl text-[#FDFBF7] leading-[1.18] tracking-tight">
                 Learn English Easily
               </h1>
-              <p className="text-slate-200 text-xs sm:text-sm mt-2.5 font-medium leading-relaxed">
+              <p className="text-[#D5DFEE] text-xs sm:text-sm mt-3 font-medium leading-relaxed">
                 Video Courses • Listening • Reading • Speaking • Writing • Quizzes
               </p>
             </div>
 
-            <div className="relative mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => handlePick('junior', lastExactGrade || 'Grade 4')}
-                className="spring-btn flex-1 px-5 py-3 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] hover:from-[#FBBF24] hover:to-[#B45309] text-[#0F172A] font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="spring-btn flex-1 px-5 py-3 rounded-lg bg-gradient-to-r from-[#C9972C] to-[#A97618] hover:from-[#D6A63E] hover:to-[#936512] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <PlayCircle className="w-5 h-5" />
                 <span>Try Sample</span>
@@ -246,61 +239,72 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                   playTap();
                   speakText('Welcome to International Pioneers School English Academy! Pick your grade to start learning.');
                 }}
-                className="spring-btn px-4 py-3 rounded-xl bg-white/12 hover:bg-white/20 text-white border border-white/25 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="spring-btn px-4 py-3 rounded-lg bg-white/8 hover:bg-white/15 text-[#F8F5EE] border border-[#C9972C]/45 font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Volume2 className="w-4 h-4 text-[#5EEAD4]" />
+                <Volume2 className="w-4 h-4 text-[#E6C577]" />
                 <span>Listen</span>
               </button>
             </div>
           </div>
         </motion.section>
 
-        {/* Pick Your Grade (KG1 – Grade 9) */}
-        <section className="bg-white rounded-2xl border border-[#DCE4F0] shadow-classic p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <h2 className="font-serif-classic font-bold text-base sm:text-lg text-[#162D59]">
-              Pick Your Grade
-            </h2>
+        {/* Classical Pick Your Grade Card (Zero Line-Wrap on Mobile!) */}
+        <section className="bg-[#FDFBF7] rounded-2xl border border-[#E2DACB] shadow-classic p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#EDE6D8]">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8F1D21]">
+                Academic Directory
+              </div>
+              <h2 className="font-serif-classic font-bold text-xl text-[#132645] mt-0.5">
+                Pick Your Grade
+              </h2>
+            </div>
             <div className="flex items-center gap-1.5 text-[11px] font-bold">
-              <span className="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">KG1–G2</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E]">G3–G6</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1E3A8A]">G7–G9</span>
+              <span className="px-2.5 py-0.5 rounded-md bg-[#FDF6E7] border border-[#E5CFA0] text-[#8B6215]">
+                KG1–G2
+              </span>
+              <span className="px-2.5 py-0.5 rounded-md bg-[#EDF7F5] border border-[#BBDCD6] text-[#1A5E56]">
+                G3–G6
+              </span>
+              <span className="px-2.5 py-0.5 rounded-md bg-[#EEF2F9] border border-[#C4D0E5] text-[#132645]">
+                G7–G9
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
             {EXACT_GRADES.map((item) => {
               const isRecent = lastExactGrade === item.grade;
-              const tierAccent =
+              const tierStyle =
                 item.tier === 'little'
                   ? isRecent
-                    ? 'bg-[#D97706] text-white border-[#D97706]'
-                    : 'bg-[#FFFBEB] text-[#1E293B] border-[#FDE68A] border-l-4 border-l-[#D97706] hover:bg-[#FEF3C7]'
+                    ? 'bg-[#A97618] text-white border-[#A97618] shadow-sm'
+                    : 'bg-white text-[#1C2434] border-[#E5DAC5] border-l-[3px] border-l-[#B8862B] hover:bg-[#FDF6E7]'
                   : item.tier === 'junior'
                   ? isRecent
-                    ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                    : 'bg-[#F0FDFA] text-[#1E293B] border-[#99F6E4] border-l-4 border-l-[#0D9488] hover:bg-[#CCFBF1]/70'
+                    ? 'bg-[#1A5E56] text-white border-[#1A5E56] shadow-sm'
+                    : 'bg-white text-[#1C2434] border-[#DCE7E4] border-l-[3px] border-l-[#1A5E56] hover:bg-[#EDF7F5]'
                   : isRecent
-                  ? 'bg-[#162D59] text-white border-[#162D59]'
-                  : 'bg-[#EFF6FF] text-[#1E293B] border-[#BFDBFE] border-l-4 border-l-[#1D4ED8] hover:bg-[#DBEAFE]/70';
+                  ? 'bg-[#132645] text-white border-[#132645] shadow-sm'
+                  : 'bg-white text-[#1C2434] border-[#D8DFEC] border-l-[3px] border-l-[#132645] hover:bg-[#EEF2F9]';
 
               return (
                 <button
                   key={item.grade}
                   type="button"
                   onClick={() => handlePick(item.tier, item.grade)}
-                  className={`spring-btn rounded-xl px-3 py-2.5 border flex items-center justify-between gap-1 cursor-pointer ${tierAccent}`}
+                  className={`spring-btn rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${tierStyle}`}
                 >
-                  <span className="font-extrabold text-xs sm:text-sm">{item.grade}</span>
-                  <span className="text-base">{item.emoji}</span>
+                  <span className="font-bold text-sm tracking-tight">{item.grade}</span>
+                  <span className="text-base shrink-0">{item.emoji}</span>
                 </button>
               );
             })}
           </div>
         </section>
 
-        {/* 3 Clean Stage Cards */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* 3 Classical School Stage Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {LEVEL_CARDS.map((card) => (
             <div
               key={card.tier}
@@ -310,9 +314,10 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
               onKeyDown={(e) =>
                 e.key === 'Enter' && handlePick(card.tier, card.defaultGrade)
               }
-              className="group bg-white rounded-2xl border border-[#DCE4F0] shadow-classic overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-elevated hover:-translate-y-0.5 transition-all"
+              className="group bg-[#FDFBF7] rounded-2xl border border-[#E2DACB] shadow-classic overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-elevated hover:-translate-y-0.5 transition-all"
             >
               <div>
+                <div className={`h-[3px] w-full ${card.accentLine}`} />
                 <div className="relative h-40 sm:h-44 overflow-hidden">
                   <img
                     src={card.image}
@@ -322,7 +327,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                   <div className={`absolute inset-0 bg-gradient-to-t ${card.overlayBg}`} />
                   <div className="absolute inset-0 p-4 flex flex-col justify-between text-white">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${card.badgeClass}`}>
+                      <span className={`px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide ${card.badgeClass}`}>
                         {card.grades}
                       </span>
                       <button
@@ -333,21 +338,21 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                           speakText(card.voiceText);
                         }}
                         aria-label={`Listen to ${card.title}`}
-                        className="w-9 h-9 rounded-lg bg-black/35 hover:bg-black/50 backdrop-blur-md text-white flex items-center justify-center cursor-pointer"
+                        className="w-9 h-9 rounded-lg bg-[#0E1D36]/65 hover:bg-[#0E1D36]/85 backdrop-blur-md border border-white/25 text-white flex items-center justify-center cursor-pointer"
                       >
                         <Volume2 className="w-4 h-4" />
                       </button>
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-white/95 flex items-center justify-center text-xl shrink-0 shadow">
+                      <div className="w-10 h-10 rounded-lg bg-[#FDFBF7]/95 flex items-center justify-center text-xl shrink-0 shadow">
                         {card.emoji}
                       </div>
                       <div>
-                        <h3 className="font-serif-classic font-bold text-base sm:text-lg text-white leading-tight drop-shadow-sm">
+                        <h3 className="font-serif-classic font-bold text-lg text-white leading-tight drop-shadow-sm">
                           {card.title}
                         </h3>
-                        <p className="text-xs text-white/95 font-medium drop-shadow-sm">
+                        <p className="text-xs text-[#F8F5EE]/95 font-medium drop-shadow-sm">
                           {card.tagline}
                         </p>
                       </div>
@@ -359,7 +364,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                   {card.chips.map((chip) => (
                     <span
                       key={chip}
-                      className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#334155]"
+                      className="px-2.5 py-1 rounded-md bg-white border border-[#E6DFD1] text-xs font-semibold text-[#334155]"
                     >
                       {chip}
                     </span>
@@ -369,9 +374,9 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
 
               <div className="px-4 pb-4">
                 <div
-                  className={`w-full py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 ${card.btnClass}`}
+                  className={`w-full py-2.5 px-4 rounded-lg font-bold text-sm tracking-wide flex items-center justify-center gap-2 transition-colors ${card.btnClass}`}
                 >
-                  <span>Start</span>
+                  <span>Enter Class</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
@@ -379,73 +384,73 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
           ))}
         </section>
 
-        {/* Compact 4-Feature Interactive Quick-Launch Strip */}
+        {/* Classical 4-Feature Interactive Quick-Launch Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button
             type="button"
             onClick={() => handleQuickJump('watch', undefined, 'Opening Video Courses!')}
-            className="spring-btn group bg-white hover:bg-[#EFF6FF] rounded-xl border border-[#DCE4F0] hover:border-[#162D59] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#132645] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#162D59] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-[#132645] text-white flex items-center justify-center text-lg shrink-0">
               🎬
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
                 <span className="truncate">Video Courses</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#162D59] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#132645] shrink-0" />
               </div>
-              <div className="text-xs text-[#64748B]">3 Lectures / Stage</div>
+              <div className="text-[11px] font-medium text-[#5B6475]">3 Lectures / Stage</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleQuickJump('skills', 'listening', 'Opening Listening and Reading Studio!')}
-            className="spring-btn group bg-white hover:bg-[#F0FDFA] rounded-xl border border-[#DCE4F0] hover:border-[#0F766E] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#1A5E56] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#0F766E] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-[#1A5E56] text-white flex items-center justify-center text-lg shrink-0">
               🎧
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
                 <span className="truncate">Listen &amp; Read</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#0F766E] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#1A5E56] shrink-0" />
               </div>
-              <div className="text-xs text-[#64748B]">Normal &amp; Slow Voice</div>
+              <div className="text-[11px] font-medium text-[#5B6475]">Normal &amp; Slow Voice</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleQuickJump('skills', 'speaking', 'Opening Speaking Mic and Writing Studio!')}
-            className="spring-btn group bg-white hover:bg-[#FEF2F2] rounded-xl border border-[#DCE4F0] hover:border-[#DC4C46] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#8F1D21] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#DC4C46] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-[#8F1D21] text-white flex items-center justify-center text-lg shrink-0">
               🎤
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
                 <span className="truncate">Speak &amp; Write</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#DC4C46] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#8F1D21] shrink-0" />
               </div>
-              <div className="text-xs text-[#64748B]">Live Mic &amp; Essays</div>
+              <div className="text-[11px] font-medium text-[#5B6475]">Live Mic &amp; Essays</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleQuickJump('quiz', undefined, 'Opening Quick Quiz!')}
-            className="spring-btn group bg-white hover:bg-[#FFFBEB] rounded-xl border border-[#DCE4F0] hover:border-[#D97706] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
+            className="spring-btn group bg-[#FDFBF7] hover:bg-white rounded-xl border border-[#E2DACB] hover:border-[#A97618] shadow-classic p-3.5 flex items-center gap-3 text-left cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-[#A97618] text-white flex items-center justify-center text-lg shrink-0">
               📝
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-sm text-[#0F172A] flex items-center justify-between gap-1">
+              <div className="font-serif-classic font-bold text-sm text-[#132645] flex items-center justify-between gap-1">
                 <span className="truncate">Quizzes &amp; Map</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#D97706] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#A97618] shrink-0" />
               </div>
-              <div className="text-xs text-[#64748B]">Stars &amp; Report</div>
+              <div className="text-[11px] font-medium text-[#5B6475]">Stars &amp; Report</div>
             </div>
           </button>
         </section>

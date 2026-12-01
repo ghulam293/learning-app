@@ -39,17 +39,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const accentStrip =
     tier === 'little'
-      ? 'from-[#D97706] via-[#F59E0B] to-[#FBBF24]'
+      ? 'from-[#A97618] via-[#C9972C] to-[#8F1D21]'
       : tier === 'junior'
-      ? 'from-[#0F766E] via-[#0D9488] to-[#14B8A6]'
-      : 'from-[#162D59] via-[#1E40AF] to-[#0F766E]';
+      ? 'from-[#1A5E56] via-[#267A70] to-[#C9972C]'
+      : 'from-[#8F1D21] via-[#C9972C] to-[#132645]';
 
   return (
     <header
       className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
         darkMode
           ? 'bg-[#0B1324]/95 border-slate-800 text-white'
-          : 'bg-white/95 border-[#DCE4F0] text-[#0F172A]'
+          : 'bg-[#FDFBF7]/95 border-[#E2DACB] text-[#1C2434]'
       }`}
     >
       {/* Crisp 3px Color-Coded Top Identity Line */}

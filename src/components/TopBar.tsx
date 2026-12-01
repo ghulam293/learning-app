@@ -85,7 +85,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               playTap();
               onBackHome();
             }}
-            aria-label="Back to grade selection"
+            aria-label="Back to home"
             className={`spring-btn px-2.5 sm:px-3.5 h-10 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer shrink-0 ${
               darkMode
                 ? 'bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700'
@@ -93,7 +93,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             }`}
           >
             <ChevronLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Grades</span>
+            <span className="hidden sm:inline">Back</span>
           </button>
 
           <div className="flex items-center gap-2 min-w-0">

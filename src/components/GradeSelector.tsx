@@ -218,7 +218,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                 Learn English Easily
               </h1>
               <p className="text-[#D5DFEE] text-xs sm:text-sm mt-3 font-medium leading-relaxed">
-                Video Courses • Listening • Reading • Speaking • Writing • Quizzes
+                Video Courses • Listening • Reading • Speaking • Writing
               </p>
             </div>
 
@@ -229,7 +229,7 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
                 className="spring-btn flex-1 px-5 py-3 rounded-lg bg-gradient-to-r from-[#C9972C] to-[#A97618] hover:from-[#D6A63E] hover:to-[#936512] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
                 <PlayCircle className="w-5 h-5" />
-                <span>Try Sample</span>
+                <span>Start Learning</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

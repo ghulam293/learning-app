@@ -1,0 +1,200 @@
+import React from 'react';
+import { BarChart3, ChevronLeft, Flame, Languages, Moon, Star, Sun, Volume2, VolumeX } from 'lucide-react';
+import { ExactGrade, GradeTier } from '../types';
+import { GRADE_TIERS } from '../data/curriculum';
+import { playTap } from '../utils/sound';
+
+interface TopBarProps {
+  tier: GradeTier;
+  exactGrade: ExactGrade | null;
+  stars: number;
+  streak: number;
+  overallPct: number;
+  darkMode: boolean;
+  muted: boolean;
+  showArabic: boolean;
+  onOpenReport: () => void;
+  onToggleArabic: () => void;
+  onToggleDarkMode: () => void;
+  onToggleMute: () => void;
+  onBackHome: () => void;
+}
+
+export const TopBar: React.FC<TopBarProps> = ({
+  tier,
+  exactGrade,
+  stars,
+  streak,
+  overallPct,
+  darkMode,
+  muted,
+  showArabic,
+  onOpenReport,
+  onToggleArabic,
+  onToggleDarkMode,
+  onToggleMute,
+  onBackHome,
+}) => {
+  const tierMeta = GRADE_TIERS[tier];
+
+  const accentStrip =
+    tier === 'little'
+      ? 'from-[#D97706] via-[#F59E0B] to-[#FBBF24]'
+      : tier === 'junior'
+      ? 'from-[#0F766E] via-[#0D9488] to-[#14B8A6]'
+      : 'from-[#162D59] via-[#1E40AF] to-[#0F766E]';
+
+  return (
+    <header
+      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
+        darkMode
+          ? 'bg-[#0B1324]/95 border-slate-800 text-white'
+          : 'bg-white/95 border-[#DCE4F0] text-[#0F172A]'
+      }`}
+    >
+      {/* Crisp 3px Color-Coded Top Identity Line */}
+      <div className={`h-1 w-full bg-gradient-to-r ${accentStrip}`} />
+
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-15 sm:h-16 flex items-center justify-between gap-2">
+        {/* Left: Back to Grades + Selected Grade & Stage */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onBackHome();
+            }}
+            aria-label="Back to grade selection"
+            className={`spring-btn px-2.5 sm:px-3.5 h-10 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer shrink-0 ${
+              darkMode
+                ? 'bg-slate-800 border-slate-700 text-slate-100 hover:bg-slate-700'
+                : 'bg-[#EFF6FF] border-[#BFDBFE] text-[#162D59] hover:bg-[#DBEAFE]'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span className="hidden xs:inline sm:inline">Grades</span>
+          </button>
+
+          <div className="flex items-center gap-2 min-w-0">
+            <img
+              src="/images/school-logo.jpg"
+              alt="IPS Logo"
+              className="w-9 h-9 rounded-full bg-[#09090B] ring-2 ring-[#D97706] object-contain p-0.5 shrink-0 hidden sm:block shadow-xs"
+            />
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-base sm:text-lg leading-none shrink-0 sm:hidden">{tierMeta.islandEmoji}</span>
+              <span
+                className={`font-serif-classic font-bold text-sm sm:text-base truncate ${
+                  darkMode ? 'text-white' : 'text-[#162D59]'
+                }`}
+              >
+                {exactGrade ? `${exactGrade} • ${tierMeta.title}` : tierMeta.title}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Live % Report Pill, Streak, Stars, Arabic Helper, Dark Mode, Sound */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onOpenReport();
+            }}
+            title="View Learning Report Dashboard"
+            className={`spring-btn px-2.5 h-10 rounded-xl border font-extrabold text-xs sm:text-sm flex items-center gap-1 cursor-pointer ${
+              darkMode
+                ? 'bg-[#0F766E]/25 border-[#14B8A6]/40 text-[#5EEAD4]'
+                : 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E] hover:bg-[#CCFBF1]'
+            }`}
+          >
+            <BarChart3 className="w-4 h-4 shrink-0" />
+            <span>{overallPct}%</span>
+          </button>
+
+          {tier === 'scholar' && (
+            <div
+              className={`hidden md:flex items-center gap-1 px-2.5 h-10 rounded-xl font-bold text-xs border ${
+                darkMode
+                  ? 'bg-[#DC4C46]/20 border-[#DC4C46]/40 text-[#FCA5A5]'
+                  : 'bg-[#FEE2E2]/80 border-[#FECACA] text-[#B91C1C]'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5 fill-current" />
+              <span>{streak}d</span>
+            </div>
+          )}
+
+          {/* Golden Stars Counter */}
+          <div
+            className={`flex items-center gap-1 px-2.5 sm:px-3 h-10 rounded-xl border font-extrabold text-xs sm:text-sm ${
+              darkMode
+                ? 'bg-[#D97706]/20 border-[#F59E0B]/40 text-[#FDE68A]'
+                : 'bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A]/70 border-[#F59E0B]/40 text-[#92400E]'
+            }`}
+          >
+            <Star className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
+            <span>{stars}</span>
+          </div>
+
+          {/* Arabic Helper Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              onToggleArabic();
+            }}
+            title={showArabic ? 'Hide Arabic word hints' : 'Show Arabic word hints'}
+            aria-label={showArabic ? 'Hide Arabic word hints' : 'Show Arabic word hints'}
+            className={`spring-btn px-2.5 h-10 rounded-xl border text-xs font-bold flex items-center gap-1 cursor-pointer ${
+              showArabic
+                ? 'bg-[#0F766E] border-[#0F766E] text-white shadow-sm'
+                : darkMode
+                ? 'bg-slate-800 border-slate-700 text-slate-300'
+                : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#475569] hover:border-[#0F766E]'
+            }`}
+          >
+            <Languages className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">عربي</span>
+          </button>
+
+          {/* Dark Mode for Grades 7–9 */}
+          {tier === 'scholar' && (
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                onToggleDarkMode();
+              }}
+              aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
+                darkMode
+                  ? 'bg-[#F59E0B] border-[#F59E0B] text-[#0F172A]'
+                  : 'bg-[#162D59] border-[#162D59] text-[#FDE68A]'
+              }`}
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          )}
+
+          {/* Mute Toggle */}
+          <button
+            type="button"
+            onClick={onToggleMute}
+            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+            className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
+              muted
+                ? 'bg-[#FEE2E2] border-[#FECACA] text-[#B91C1C]'
+                : darkMode
+                ? 'bg-slate-800 border-slate-700 text-[#5EEAD4]'
+                : 'bg-[#CCFBF1]/80 border-[#99F6E4] text-[#0F766E]'
+            }`}
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};

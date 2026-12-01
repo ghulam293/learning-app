@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas: #F3F6FB;
+    --navy: #162D59;
+    --navy-light: #234685;
+    --teal: #0D9488;
+    --gold: #D97706;
+    --coral: #DC4C46;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #DCE4F0;
+  }
+
+  html, body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-serif-classic {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-scholar {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Rich Hero Academy Gradient */
+.bg-academy-hero {
+  background: linear-gradient(135deg, #102447 0%, #1B3B72 55%, #115E63 100%);
+}
+
+/* Premium Layered Surface Shadows */
+.shadow-classic {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 10px 28px -12px rgba(22, 45, 89, 0.14);
+}
+
+.shadow-elevated {
+  box-shadow:
+    0 4px 10px -2px rgba(15, 23, 42, 0.08),
+    0 20px 40px -16px rgba(22, 45, 89, 0.2);
+}
+
+.shadow-float,
+.shadow-float-oasis,
+.shadow-float-sun {
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 12px 28px -12px rgba(22, 45, 89, 0.16);
+}
+
+.shadow-dock {
+  box-shadow:
+    0 -8px 24px -6px rgba(15, 23, 42, 0.14),
+    0 -1px 0 rgba(226, 232, 240, 0.9);
+}
+
+/* Calm, tasteful animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes waveSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+.animate-float,
+.animate-float-slow,
+.animate-float-gentle {
+  animation: floatGentle 4.6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: waveSlide 11s linear infinite;
+}
+
+.animate-cloud {
+  animation: cloudDrift 16s ease-in-out infinite;
+}
+
+/* Crisp responsive button feel with accessible hit targets */
+.spring-btn {
+  min-width: 44px;
+  min-height: 44px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms ease,
+              background-color 180ms ease,
+              border-color 180ms ease,
+              color 180ms ease;
+}
+
+.spring-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.spring-btn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Safe area bottom padding for notched phones */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 45, 89, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* WCAG 2.1 AA Keyboard Focus Indicator */
+button:focus-visible,
+[role="button"]:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 2px;
+}
+
+/* Respect Reduced Motion Accessibility Preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-twinkle,
+  .animate-wave,
+  .animate-cloud {
+    animation: none !important;
+  }
+}
+
+/* Clean Official Progress Report Print Layout */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .shadow-classic,
+  .shadow-elevated {
+    box-shadow: none !important;
+  }
+}

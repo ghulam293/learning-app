@@ -188,7 +188,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="hidden md:inline">عربي</span>
           </button>
 
-          {/* Global Dark / Light Theme Toggle */}
+          {/* Global Dark / Light Theme Toggle (hidden on tiny mobile since it's in the ☰ Sidebar) */}
           <button
             type="button"
             onClick={() => {
@@ -197,7 +197,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             }}
             title={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
             aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className={`spring-btn w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
+            className={`hidden sm:flex spring-btn w-10 h-10 rounded-xl border items-center justify-center cursor-pointer ${
               darkMode
                 ? 'bg-[#C9972C] border-[#C9972C] text-[#0E1D36]'
                 : 'bg-[#132645] border-[#132645] text-[#F3D58D]'

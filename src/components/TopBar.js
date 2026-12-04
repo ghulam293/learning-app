@@ -1,29 +1,10 @@
 import React from 'react';
 import { BarChart3, ChevronLeft, Flame, Languages, Menu, Moon, Star, Sun, Volume2, VolumeX } from 'lucide-react';
-import { ExactGrade, GradeTier } from '../types';
 import { GRADE_TIERS } from '../data/curriculum';
-import { SearchNavigateAction, TopUtilities } from './TopUtilities';
+import { TopUtilities } from './TopUtilities';
 import { playTap } from '../utils/sound';
 
-interface TopBarProps {
-  tier: GradeTier;
-  exactGrade: ExactGrade | null;
-  stars: number;
-  streak: number;
-  overallPct: number;
-  darkMode: boolean;
-  muted: boolean;
-  showArabic: boolean;
-  onOpenMenu: () => void;
-  onOpenReport: () => void;
-  onSearchNavigate: (action: SearchNavigateAction) => void;
-  onToggleArabic: () => void;
-  onToggleDarkMode: () => void;
-  onToggleMute: () => void;
-  onBackHome: () => void;
-}
-
-export const TopBar: React.FC<TopBarProps> = ({
+export const TopBar = ({
   tier,
   exactGrade,
   stars,

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Anchor, ArrowRight, Lightbulb, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
-import { GradeTier, OutfitId } from '../../types';
 import { DHOW_PUZZLES } from '../../data/curriculum';
 import { SalemMascot } from '../SalemMascot';
 import {
@@ -15,20 +14,7 @@ import {
   stopSpeaking,
 } from '../../utils/sound';
 
-interface DhowSentenceGameProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  onCompleteGame: () => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-interface CrateToken {
-  id: string;
-  word: string;
-}
-
-function shuffleCrates(words: string[]): CrateToken[] {
+function shuffleCrates(words) {
   const tokens = words.map((word, idx) => ({ id: `${idx}-${word}`, word }));
   for (let attempt = 0; attempt < 6; attempt++) {
     const shuffled = [...tokens].sort(() => Math.random() - 0.5);
@@ -37,7 +23,7 @@ function shuffleCrates(words: string[]): CrateToken[] {
   return tokens.reverse();
 }
 
-export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
+export const DhowSentenceGame = ({
   tier,
   outfit,
   darkMode,
@@ -48,12 +34,12 @@ export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
   const [puzzleIdx, setPuzzleIdx] = useState(0);
   const puzzle = puzzles[puzzleIdx] || puzzles[0];
 
-  const [skyCrates, setSkyCrates] = useState<CrateToken[]>(() => shuffleCrates(puzzle.words));
-  const [deckCrates, setDeckCrates] = useState<CrateToken[]>([]);
+  const [skyCrates, setSkyCrates] = useState(() => shuffleCrates(puzzle.words));
+  const [deckCrates, setDeckCrates] = useState([]);
   const [sailing, setSailing] = useState(false);
-  const [status, setStatus] = useState<'building' | 'wrong' | 'success'>('building');
+  const [status, setStatus] = useState('building');
   const [showHint, setShowHint] = useState(false);
-  const [draggedCrateId, setDraggedCrateId] = useState<string | null>(null);
+  const [draggedCrateId, setDraggedCrateId] = useState(null);
 
   useEffect(() => {
     setPuzzleIdx(0);
@@ -72,7 +58,7 @@ export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
     return () => stopSpeaking();
   }, []);
 
-  const moveToDeck = (crate: CrateToken) => {
+  const moveToDeck = (crate) => {
     if (status === 'success') return;
     playPop();
     speakText(crate.word, tier === 'little' ? 0.88 : 1.0);
@@ -81,7 +67,7 @@ export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
     setStatus('building');
   };
 
-  const moveBackToSky = (crate: CrateToken) => {
+  const moveBackToSky = (crate) => {
     if (status === 'success') return;
     playTap();
     setDeckCrates((prev) => prev.filter((c) => c.id !== crate.id));
@@ -89,7 +75,7 @@ export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
     setStatus('building');
   };
 
-  const handleDropOnDeck = (e: React.DragEvent) => {
+  const handleDropOnDeck = (e) => {
     e.preventDefault();
     const id = e.dataTransfer.getData('text/plain') || draggedCrateId;
     if (!id) return;
@@ -220,8 +206,7 @@ export const DhowSentenceGame: React.FC<DhowSentenceGameProps> = ({
                   exit={{ scale: 0.7, opacity: 0 }}
                   draggable
                   onDragStart={(e) => {
-                    const dragEv = e as unknown as React.DragEvent;
-                    dragEv.dataTransfer?.setData('text/plain', crate.id);
+                    e.dataTransfer?.setData('text/plain', crate.id);
                     setDraggedCrateId(crate.id);
                   }}
                   onClick={() => moveToDeck(crate)}

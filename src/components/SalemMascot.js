@@ -1,18 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Volume2 } from 'lucide-react';
-import { OutfitId } from '../types';
 import { playTap, speakText } from '../utils/sound';
 
-interface SalemMascotProps {
-  outfit?: OutfitId;
-  mood?: 'happy' | 'cheering' | 'thinking';
-  size?: number;
-  className?: string;
-  floating?: boolean;
-}
-
-export const SalemMascot: React.FC<SalemMascotProps> = ({
+export const SalemMascot = ({
   outfit = 'kuma',
   mood = 'happy',
   size = 96,
@@ -237,7 +228,7 @@ export const SalemMascot: React.FC<SalemMascotProps> = ({
   );
 };
 
-export const SaraMascot: React.FC<{ size?: number; className?: string }> = ({
+export const SaraMascot = ({
   size = 84,
   className = '',
 }) => (
@@ -291,16 +282,7 @@ export const SaraMascot: React.FC<{ size?: number; className?: string }> = ({
   </div>
 );
 
-interface MascotCoachBannerProps {
-  message: string;
-  subMessage?: string;
-  outfit: OutfitId;
-  mood?: 'happy' | 'cheering' | 'thinking';
-  darkMode?: boolean;
-  speakOverride?: string;
-}
-
-export const MascotCoachBanner: React.FC<MascotCoachBannerProps> = ({
+export const MascotCoachBanner = ({
   message,
   subMessage,
   outfit,

@@ -1,22 +1,8 @@
 import React from 'react';
 import { BarChart3, PlayCircle, Mic, Gamepad2, Sparkles } from 'lucide-react';
-import { GradeTier, TabId } from '../types';
 import { playTap, speakText } from '../utils/sound';
 
-interface BottomDockProps {
-  activeTab: TabId;
-  tier: GradeTier;
-  darkMode: boolean;
-  onSelectTab: (tab: TabId) => void;
-}
-
-const TABS: {
-  id: TabId;
-  label: string;
-  icon: React.FC<{ className?: string }>;
-  activeColor: string;
-  voiceLabel: string;
-}[] = [
+const TABS = [
   {
     id: 'watch',
     label: 'Videos',
@@ -54,7 +40,7 @@ const TABS: {
   },
 ];
 
-export const BottomDock: React.FC<BottomDockProps> = ({
+export const BottomDock = ({
   activeTab,
   tier,
   darkMode,

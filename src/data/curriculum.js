@@ -1,22 +1,4 @@
-import {
-  BubblePair,
-  ExactGrade,
-  FlashCardItem,
-  GradeTier,
-  MascotOutfit,
-  OmanLandmark,
-  PhonicsChallenge,
-  QuizQuestion,
-  SentencePuzzle,
-  VideoLesson,
-} from '../types';
-
-export const EXACT_GRADES: {
-  grade: ExactGrade;
-  tier: GradeTier;
-  emoji: string;
-  focus: string;
-}[] = [
+export const EXACT_GRADES = [
   { grade: 'KG1', tier: 'little', emoji: '🌱', focus: 'ABC & Sounds' },
   { grade: 'KG2', tier: 'little', emoji: '☀️', focus: 'First Words' },
   { grade: 'Grade 1', tier: 'little', emoji: '🐪', focus: 'Phonics & Reading' },
@@ -30,20 +12,7 @@ export const EXACT_GRADES: {
   { grade: 'Grade 9', tier: 'scholar', emoji: '🎓', focus: 'Exam Prep Mastery' },
 ];
 
-export const GRADE_TIERS: Record<
-  GradeTier,
-  {
-    id: GradeTier;
-    title: string;
-    grades: string;
-    subtitle: string;
-    shortDesc: string;
-    islandEmoji: string;
-    accent: string;
-    gradient: string;
-    voiceWelcome: string;
-  }
-> = {
+export const GRADE_TIERS = {
   little: {
     id: 'little',
     title: 'Little Explorers',
@@ -79,7 +48,7 @@ export const GRADE_TIERS: Record<
   },
 };
 
-export const VIDEO_LESSONS: VideoLesson[] = [
+export const VIDEO_LESSONS = [
   // KG1 - Grade 2
   {
     id: 'little-desert-friends',
@@ -702,7 +671,7 @@ export const VIDEO_LESSONS: VideoLesson[] = [
   },
 ];
 
-export const FLASHCARDS: Record<GradeTier, FlashCardItem[]> = {
+export const FLASHCARDS = {
   little: [
     {
       id: 'fl1',
@@ -807,7 +776,7 @@ export const FLASHCARDS: Record<GradeTier, FlashCardItem[]> = {
   ],
 };
 
-export const WORD_BUBBLE_SETS: Record<GradeTier, BubblePair[]> = {
+export const WORD_BUBBLE_SETS = {
   little: [
     { id: 'p1', word: 'Sun', emoji: '☀️', clue: 'Bright in the sky', arabicHint: 'شمس' },
     { id: 'p2', word: 'Camel', emoji: '🐪', clue: 'Desert friend', arabicHint: 'جمل' },
@@ -834,7 +803,7 @@ export const WORD_BUBBLE_SETS: Record<GradeTier, BubblePair[]> = {
   ],
 };
 
-export const DHOW_PUZZLES: Record<GradeTier, SentencePuzzle[]> = {
+export const DHOW_PUZZLES = {
   little: [
     {
       id: 'dl1',
@@ -915,7 +884,7 @@ export const DHOW_PUZZLES: Record<GradeTier, SentencePuzzle[]> = {
   ],
 };
 
-export const PHONICS_CHALLENGES: Record<GradeTier, PhonicsChallenge[]> = {
+export const PHONICS_CHALLENGES = {
   little: [
     {
       id: 'ph1',
@@ -1093,7 +1062,7 @@ export const PHONICS_CHALLENGES: Record<GradeTier, PhonicsChallenge[]> = {
   ],
 };
 
-export const QUIZ_QUESTIONS: Record<GradeTier, QuizQuestion[]> = {
+export const QUIZ_QUESTIONS = {
   little: [
     {
       id: 'ql1',
@@ -1314,7 +1283,7 @@ export const QUIZ_QUESTIONS: Record<GradeTier, QuizQuestion[]> = {
   ],
 };
 
-export const OMAN_LANDMARKS: OmanLandmark[] = [
+export const OMAN_LANDMARKS = [
   {
     id: 'muscat',
     name: 'Muscat',
@@ -1373,7 +1342,7 @@ export const OMAN_LANDMARKS: OmanLandmark[] = [
   },
 ];
 
-export const MASCOT_OUTFITS: MascotOutfit[] = [
+export const MASCOT_OUTFITS = [
   {
     id: 'kuma',
     name: 'Classic Omani Kuma',

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
-import { GradeTier, OutfitId } from '../../types';
 import { WORD_BUBBLE_SETS } from '../../data/curriculum';
 import { SalemMascot } from '../SalemMascot';
 import {
@@ -14,31 +13,9 @@ import {
   stopSpeaking,
 } from '../../utils/sound';
 
-interface FloatingBubble {
-  uid: string;
-  pairId: string;
-  kind: 'word' | 'picture';
-  label: string;
-  wordForSpeech: string;
-  clue?: string;
-  arabicHint?: string;
-  floatDelay: number;
-  offsetY: number;
-  matched: boolean;
-}
-
-interface WordBubblesGameProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  showArabic: boolean;
-  onCompleteGame: () => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-function createBubblesForTier(tier: GradeTier): FloatingBubble[] {
+function createBubblesForTier(tier) {
   const pairs = WORD_BUBBLE_SETS[tier].slice(0, tier === 'little' ? 4 : 5);
-  const items: FloatingBubble[] = [];
+  const items = [];
 
   pairs.forEach((p, idx) => {
     items.push({
@@ -76,7 +53,7 @@ function createBubblesForTier(tier: GradeTier): FloatingBubble[] {
   return items;
 }
 
-export const WordBubblesGame: React.FC<WordBubblesGameProps> = ({
+export const WordBubblesGame = ({
   tier,
   outfit,
   darkMode,
@@ -85,12 +62,12 @@ export const WordBubblesGame: React.FC<WordBubblesGameProps> = ({
   onEarnStars,
 }) => {
   const totalPairs = tier === 'little' ? 4 : 5;
-  const [bubbles, setBubbles] = useState<FloatingBubble[]>(() => createBubblesForTier(tier));
-  const [selectedUid, setSelectedUid] = useState<string | null>(null);
+  const [bubbles, setBubbles] = useState(() => createBubblesForTier(tier));
+  const [selectedUid, setSelectedUid] = useState(null);
   const [matchedCount, setMatchedCount] = useState(0);
   const [streak, setStreak] = useState(0);
-  const [feedback, setFeedback] = useState<string>('Tap a word bubble and its matching picture!');
-  const [mascotMood, setMascotMood] = useState<'happy' | 'cheering' | 'thinking'>('happy');
+  const [feedback, setFeedback] = useState('Tap a word bubble and its matching picture!');
+  const [mascotMood, setMascotMood] = useState('happy');
   const [completed, setCompleted] = useState(false);
 
   const resetGame = () => {
@@ -122,7 +99,7 @@ export const WordBubblesGame: React.FC<WordBubblesGameProps> = ({
 
   const activeBubbles = useMemo(() => bubbles.filter((b) => !b.matched), [bubbles]);
 
-  const handleTapBubble = (bubble: FloatingBubble) => {
+  const handleTapBubble = (bubble) => {
     if (bubble.matched || completed) return;
 
     // Speak word when tapped (great for young learners!)

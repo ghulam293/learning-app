@@ -1,20 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { GameId, GradeTier, OutfitId } from '../types';
 import { WordBubblesGame } from './games/WordBubblesGame';
 import { DhowSentenceGame } from './games/DhowSentenceGame';
 import { PhonicsPopGame } from './games/PhonicsPopGame';
 import { playTap, speakText } from '../utils/sound';
 
-interface PlayZoneProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  showArabic: boolean;
-  onCompleteGame: (gameId: GameId) => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-export const PlayZone: React.FC<PlayZoneProps> = ({
+export const PlayZone = ({
   tier,
   outfit,
   darkMode,
@@ -22,7 +12,7 @@ export const PlayZone: React.FC<PlayZoneProps> = ({
   onCompleteGame,
   onEarnStars,
 }) => {
-  const [activeGame, setActiveGame] = useState<GameId>('bubbles');
+  const [activeGame, setActiveGame] = useState('bubbles');
 
   useEffect(() => {
     setActiveGame('bubbles');
@@ -50,14 +40,7 @@ export const PlayZone: React.FC<PlayZoneProps> = ({
           tag: 'Exam Prep',
         };
 
-  const games: {
-    id: GameId;
-    title: string;
-    subtitle: string;
-    emoji: string;
-    tag: string;
-    accent: string;
-  }[] = [
+  const games = [
     {
       id: 'bubbles',
       title: 'Word Bubbles',

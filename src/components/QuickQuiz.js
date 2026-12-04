@@ -10,7 +10,6 @@ import {
   Star,
   Volume2,
 } from 'lucide-react';
-import { GradeTier, OutfitId } from '../types';
 import { QUIZ_QUESTIONS } from '../data/curriculum';
 import { SalemMascot } from './SalemMascot';
 import {
@@ -23,14 +22,6 @@ import {
   stopSpeaking,
 } from '../utils/sound';
 
-interface QuickQuizProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  onCompleteQuiz: (tier: GradeTier, scorePct: number) => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
 const CHEERS = [
   'Mashallah! You nailed it!',
   'Awesome work, superstar!',
@@ -39,7 +30,7 @@ const CHEERS = [
   'Fantastic answer!',
 ];
 
-export const QuickQuiz: React.FC<QuickQuizProps> = ({
+export const QuickQuiz = ({
   tier,
   outfit,
   darkMode,
@@ -49,7 +40,7 @@ export const QuickQuiz: React.FC<QuickQuizProps> = ({
   const questions = useMemo(() => QUIZ_QUESTIONS[tier], [tier]);
   const [index, setIndex] = useState(0);
   const [isCorrect, setIsCorrect] = useState(false);
-  const [wrongIds, setWrongIds] = useState<string[]>([]);
+  const [wrongIds, setWrongIds] = useState([]);
   const [showHint, setShowHint] = useState(false);
   const [firstTryScore, setFirstTryScore] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -70,7 +61,7 @@ export const QuickQuiz: React.FC<QuickQuizProps> = ({
     return () => stopSpeaking();
   }, []);
 
-  const handleChoose = (optId: string) => {
+  const handleChoose = (optId) => {
     if (isCorrect) return;
 
     if (optId === currentQ.correctId) {

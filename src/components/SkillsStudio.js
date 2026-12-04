@@ -17,7 +17,6 @@ import {
   Turtle,
   Volume2,
 } from 'lucide-react';
-import { GradeTier, OutfitId, SkillMode } from '../types';
 import {
   LISTENING_EXERCISES,
   READING_STORIES,
@@ -36,50 +35,13 @@ import {
   stopSpeaking,
 } from '../utils/sound';
 
-interface SkillsStudioProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  showArabic: boolean;
-  initialMode?: SkillMode;
-  onModeChange?: (mode: SkillMode) => void;
-  completedSkills: SkillMode[];
-  onCompleteSkill: (skill: SkillMode, itemId: string) => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-interface SpeechRecognitionEventLike {
-  results: {
-    [index: number]: {
-      [index: number]: {
-        transcript: string;
-      };
-    };
-  };
-}
-
-interface SpeechRecognitionLike {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start: () => void;
-  stop: () => void;
-  onresult: ((e: SpeechRecognitionEventLike) => void) | null;
-  onerror: ((e: { error?: string }) => void) | null;
-  onend: (() => void) | null;
-}
-
-function getSpeechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
+function getSpeechRecognitionCtor() {
   if (typeof window === 'undefined') return null;
-  const w = window as unknown as {
-    SpeechRecognition?: new () => SpeechRecognitionLike;
-    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-  };
-  return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
 }
 
-function calculateSpeechMatch(target: string, spoken: string): number {
-  const clean = (s: string) =>
+function calculateSpeechMatch(target, spoken) {
+  const clean = (s) =>
     s
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, '')
@@ -99,7 +61,7 @@ function calculateSpeechMatch(target: string, spoken: string): number {
   return Math.round((matched / targetWords.length) * 100);
 }
 
-function shuffleLetters(word: string): { id: string; char: string }[] {
+function shuffleLetters(word) {
   const letters = word.split('').map((char, idx) => ({ id: `${idx}-${char}`, char }));
   for (let attempt = 0; attempt < 6; attempt++) {
     const copy = [...letters].sort(() => Math.random() - 0.5);
@@ -108,7 +70,7 @@ function shuffleLetters(word: string): { id: string; char: string }[] {
   return letters.reverse();
 }
 
-export const SkillsStudio: React.FC<SkillsStudioProps> = ({
+export const SkillsStudio = ({
   tier,
   outfit,
   darkMode,
@@ -119,13 +81,13 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   onCompleteSkill,
   onEarnStars,
 }) => {
-  const [mode, setMode] = useState<SkillMode>(initialMode);
+  const [mode, setMode] = useState(initialMode);
 
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
 
-  const handleSwitchMode = (nextMode: SkillMode) => {
+  const handleSwitchMode = (nextMode) => {
     setMode(nextMode);
     onModeChange?.(nextMode);
   };
@@ -136,16 +98,16 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   const [isAudioSpeaking, setIsAudioSpeaking] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [listenSolved, setListenSolved] = useState(false);
-  const [listenWrong, setListenWrong] = useState<string[]>([]);
+  const [listenWrong, setListenWrong] = useState([]);
   const listenEx = listeningList[listenIdx] || listeningList[0];
 
   // --- READING STATE ---
   const readingList = useMemo(() => READING_STORIES[tier], [tier]);
   const [readIdx, setReadIdx] = useState(0);
-  const [activeSentenceIdx, setActiveSentenceIdx] = useState<number | null>(null);
+  const [activeSentenceIdx, setActiveSentenceIdx] = useState(null);
   const [readingAuto, setReadingAuto] = useState(false);
   const [readSolved, setReadSolved] = useState(false);
-  const [readWrong, setReadWrong] = useState<string[]>([]);
+  const [readWrong, setReadWrong] = useState([]);
   const readStory = readingList[readIdx] || readingList[0];
   const readingAutoRef = useRef(false);
 
@@ -153,25 +115,25 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   const speakingList = useMemo(() => SPEAKING_PROMPTS[tier], [tier]);
   const [speakIdx, setSpeakIdx] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
-  const [spokenText, setSpokenText] = useState<string>('');
-  const [matchScore, setMatchScore] = useState<number | null>(null);
-  const [micError, setMicError] = useState<string | null>(null);
+  const [spokenText, setSpokenText] = useState('');
+  const [matchScore, setMatchScore] = useState(null);
+  const [micError, setMicError] = useState(null);
   const [speakSolved, setSpeakSolved] = useState(false);
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const recognitionRef = useRef(null);
   const speakPrompt = speakingList[speakIdx] || speakingList[0];
   const hasSpeechRec = useMemo(() => Boolean(getSpeechRecognitionCtor()), []);
 
   // --- WRITING (WORD + SENTENCE) STATE ---
-  const [writeSubMode, setWriteSubMode] = useState<'words' | 'sentence'>(
+  const [writeSubMode, setWriteSubMode] = useState(
     tier === 'little' ? 'words' : 'sentence'
   );
   const spellingList = useMemo(() => SPELLING_WORDS[tier], [tier]);
   const [spellIdx, setSpellIdx] = useState(0);
   const spellItem = spellingList[spellIdx] || spellingList[0];
-  const [bankTiles, setBankTiles] = useState<{ id: string; char: string }[]>(() =>
+  const [bankTiles, setBankTiles] = useState(() =>
     shuffleLetters(spellItem.word)
   );
-  const [placedTiles, setPlacedTiles] = useState<{ id: string; char: string }[]>([]);
+  const [placedTiles, setPlacedTiles] = useState([]);
   const [spellSolved, setSpellSolved] = useState(false);
 
   const writingList = useMemo(() => WRITING_PROMPTS[tier], [tier]);
@@ -180,7 +142,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   const [draftText, setDraftText] = useState('');
   const [showSample, setShowSample] = useState(false);
   const [writeSubmitted, setWriteSubmitted] = useState(false);
-  const [writeFeedback, setWriteFeedback] = useState<string>('');
+  const [writeFeedback, setWriteFeedback] = useState('');
 
   // Reset indices when grade tier changes
   useEffect(() => {
@@ -236,7 +198,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
     });
   };
 
-  const handleAnswerListening = (optId: string) => {
+  const handleAnswerListening = (optId) => {
     if (listenSolved) return;
     if (optId === listenEx.correctId) {
       setListenSolved(true);
@@ -262,7 +224,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   };
 
   // --- READING HANDLERS ---
-  const readSentenceAt = (idx: number, autoContinue: boolean, slow = false) => {
+  const readSentenceAt = (idx, autoContinue, slow = false) => {
     if (idx >= readStory.sentences.length) {
       setActiveSentenceIdx(null);
       setReadingAuto(false);
@@ -293,7 +255,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
     readSentenceAt(0, true, slow);
   };
 
-  const handleAnswerReading = (optId: string) => {
+  const handleAnswerReading = (optId) => {
     if (readSolved) return;
     if (optId === readStory.correctId) {
       setReadSolved(true);
@@ -412,7 +374,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
   };
 
   // --- SPELLING HANDLERS ---
-  const handlePlaceTile = (tile: { id: string; char: string }) => {
+  const handlePlaceTile = (tile) => {
     if (spellSolved) return;
     playPop();
     const nextPlaced = [...placedTiles, tile];
@@ -469,7 +431,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
     setWriteFeedback('');
   };
 
-  const handleRemoveTile = (tile: { id: string; char: string }) => {
+  const handleRemoveTile = (tile) => {
     if (spellSolved) return;
     playTap();
     setPlacedTiles((prev) => prev.filter((t) => t.id !== tile.id));
@@ -491,13 +453,7 @@ export const SkillsStudio: React.FC<SkillsStudioProps> = ({
     setSpellIdx((i) => (i + 1) % spellingList.length);
   };
 
-  const SKILL_TABS: {
-    id: SkillMode;
-    label: string;
-    sub: string;
-    icon: React.FC<{ className?: string }>;
-    activeGrad: string;
-  }[] = [
+  const SKILL_TABS = [
     {
       id: 'listening',
       label: 'Listening',

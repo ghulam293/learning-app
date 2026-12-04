@@ -10,38 +10,12 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { ExactGrade, GradeTier, SkillMode, TabId } from '../types';
 import { EXACT_GRADES, FLASHCARDS, VIDEO_LESSONS } from '../data/curriculum';
 import { playPop, playTap, speakText } from '../utils/sound';
 
 const NOTES_STORAGE_KEY = 'ips_student_quick_notes_v1';
 
-export interface SearchNavigateAction {
-  tier?: GradeTier;
-  exactGrade?: ExactGrade;
-  tab: TabId;
-  skill?: SkillMode;
-}
-
-interface TopUtilitiesProps {
-  stars: number;
-  streak: number;
-  overallPct?: number;
-  darkMode?: boolean;
-  onNavigate: (action: SearchNavigateAction) => void;
-}
-
-interface SearchResultItem {
-  id: string;
-  category: string;
-  title: string;
-  subtitle: string;
-  emoji: string;
-  action?: SearchNavigateAction;
-  speakWord?: string;
-}
-
-export const TopUtilities: React.FC<TopUtilitiesProps> = ({
+export const TopUtilities = ({
   stars,
   streak,
   overallPct = 0,
@@ -53,7 +27,7 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
   const [notifOpen, setNotifOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(2);
   const [notesOpen, setNotesOpen] = useState(false);
-  const [notesText, setNotesText] = useState<string>(() => {
+  const [notesText, setNotesText] = useState(() => {
     try {
       return localStorage.getItem(NOTES_STORAGE_KEY) || '';
     } catch {
@@ -62,7 +36,7 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
   });
   const [notesSavedToast, setNotesSavedToast] = useState(false);
 
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     if (searchOpen) {
@@ -72,7 +46,7 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
 
   // Close popovers on Escape key
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e) => {
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setNotifOpen(false);
@@ -89,7 +63,7 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const handleSaveNotes = (val: string) => {
+  const handleSaveNotes = (val) => {
     setNotesText(val);
     try {
       localStorage.setItem(NOTES_STORAGE_KEY, val);
@@ -101,8 +75,8 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
   };
 
   // Build searchable catalog across Grades, Courses, 4 Skills, Games, Quizzes, and Vocabulary
-  const allItems = useMemo<SearchResultItem[]>(() => {
-    const items: SearchResultItem[] = [
+  const allItems = useMemo(() => {
+    const items = [
       {
         id: 'act-listen',
         category: '4 Skills',
@@ -183,7 +157,7 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
       });
     });
 
-    (['little', 'junior', 'scholar'] as GradeTier[]).forEach((t) => {
+    ['little', 'junior', 'scholar'].forEach((t) => {
       FLASHCARDS[t].forEach((card) => {
         items.push({
           id: `word-${card.id}`,
@@ -218,22 +192,22 @@ export const TopUtilities: React.FC<TopUtilitiesProps> = ({
       emoji: '📊',
       title: `Current Progress: ${overallPct}% Learned`,
       desc: `${stars} Golden Stars • ${streak}-day study streak`,
-      tab: 'journey' as TabId,
+      tab: 'journey',
     },
     {
       id: 'n2',
       emoji: '🎤',
       title: 'Try Live Speaking Coach',
       desc: 'Practice English pronunciation with instant feedback.',
-      tab: 'skills' as TabId,
-      skill: 'speaking' as SkillMode,
+      tab: 'skills',
+      skill: 'speaking',
     },
     {
       id: 'n3',
       emoji: '🎬',
       title: '9 Video Lectures Ready',
       desc: 'Watch animated Oman courses with 0.75x Slow Audio.',
-      tab: 'watch' as TabId,
+      tab: 'watch',
     },
   ];
 

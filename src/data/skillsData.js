@@ -1,13 +1,4 @@
-import {
-  GradeTier,
-  ListeningExercise,
-  ReadingStory,
-  SpeakingPrompt,
-  SpellingWord,
-  WritingPrompt,
-} from '../types';
-
-export const LISTENING_EXERCISES: Record<GradeTier, ListeningExercise[]> = {
+export const LISTENING_EXERCISES = {
   little: [
     {
       id: 'll1',
@@ -133,7 +124,7 @@ export const LISTENING_EXERCISES: Record<GradeTier, ListeningExercise[]> = {
   ],
 };
 
-export const READING_STORIES: Record<GradeTier, ReadingStory[]> = {
+export const READING_STORIES = {
   little: [
     {
       id: 'rl1',
@@ -241,7 +232,7 @@ export const READING_STORIES: Record<GradeTier, ReadingStory[]> = {
   ],
 };
 
-export const SPEAKING_PROMPTS: Record<GradeTier, SpeakingPrompt[]> = {
+export const SPEAKING_PROMPTS = {
   little: [
     {
       id: 'spl1',
@@ -322,7 +313,7 @@ export const SPEAKING_PROMPTS: Record<GradeTier, SpeakingPrompt[]> = {
   ],
 };
 
-export const SPELLING_WORDS: Record<GradeTier, SpellingWord[]> = {
+export const SPELLING_WORDS = {
   little: [
     { id: 'swl1', tier: 'little', word: 'SUN', emoji: '☀️', clue: 'Bright warm star in the sky', arabicHint: 'شمس' },
     { id: 'swl2', tier: 'little', word: 'BOAT', emoji: '⛵', clue: 'Sails across the blue sea', arabicHint: 'قارب' },
@@ -343,7 +334,7 @@ export const SPELLING_WORDS: Record<GradeTier, SpellingWord[]> = {
   ],
 };
 
-export const WRITING_PROMPTS: Record<GradeTier, WritingPrompt[]> = {
+export const WRITING_PROMPTS = {
   little: [
     {
       id: 'wpl1',

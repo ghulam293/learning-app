@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { RotateCcw, Star, Volume2 } from 'lucide-react';
-import { GradeTier, OutfitId } from '../../types';
 import { PHONICS_CHALLENGES } from '../../data/curriculum';
 import { SalemMascot } from '../SalemMascot';
 import {
@@ -14,15 +13,7 @@ import {
   stopSpeaking,
 } from '../../utils/sound';
 
-interface PhonicsPopGameProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  onCompleteGame: () => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-export const PhonicsPopGame: React.FC<PhonicsPopGameProps> = ({
+export const PhonicsPopGame = ({
   tier,
   outfit,
   darkMode,
@@ -31,11 +22,11 @@ export const PhonicsPopGame: React.FC<PhonicsPopGameProps> = ({
 }) => {
   const challenges = useMemo(() => PHONICS_CHALLENGES[tier], [tier]);
   const [roundIdx, setRoundIdx] = useState(0);
-  const [feedback, setFeedback] = useState<'idle' | 'correct' | 'wrong'>('idle');
-  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [feedback, setFeedback] = useState('idle');
+  const [statusMessage, setStatusMessage] = useState('');
   const [completed, setCompleted] = useState(false);
 
-  const timeoutRef = useRef<number | null>(null);
+  const timeoutRef = useRef(null);
   const challenge = challenges[roundIdx] || challenges[0];
 
   useEffect(() => {
@@ -67,7 +58,7 @@ export const PhonicsPopGame: React.FC<PhonicsPopGameProps> = ({
     speakText(challenge.spokenPrompt, tier === 'little' ? 0.85 : 0.96);
   };
 
-  const handlePopOrb = (opt: { word: string; emoji: string; isCorrect: boolean }) => {
+  const handlePopOrb = (opt) => {
     if (feedback === 'correct' || completed) return;
 
     if (opt.isCorrect) {

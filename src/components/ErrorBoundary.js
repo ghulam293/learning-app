@@ -1,16 +1,9 @@
 import React from 'react';
 
-interface State {
-  hasError: boolean;
-}
+export class ErrorBoundary extends React.Component {
+  state = { hasError: false };
 
-export class ErrorBoundary extends React.Component<
-  { children: React.ReactNode },
-  State
-> {
-  state: State = { hasError: false };
-
-  static getDerivedStateFromError(): State {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 

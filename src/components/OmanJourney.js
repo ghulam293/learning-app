@@ -1,27 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Lock, Sparkles, Star, Volume2 } from 'lucide-react';
-import { ExactGrade, GradeTier, OmanLandmark, OutfitId, TabId } from '../types';
 import { MASCOT_OUTFITS, OMAN_LANDMARKS } from '../data/curriculum';
 import { SalemMascot } from './SalemMascot';
-import { ReportDashboard, StudentProgressSummary } from './ReportDashboard';
+import { ReportDashboard } from './ReportDashboard';
 import { playPop, playSuccess, playTap, speakText, stopSpeaking } from '../utils/sound';
 
-interface OmanJourneyProps {
-  tier: GradeTier;
-  exactGrade: ExactGrade | null;
-  stars: number;
-  streak: number;
-  outfit: OutfitId;
-  darkMode: boolean;
-  showArabic: boolean;
-  progressSummary: StudentProgressSummary;
-  onJumpTab: (tab: TabId) => void;
-  onResetProgress: () => void;
-  onSelectOutfit: (outfit: OutfitId) => void;
-}
-
-export const OmanJourney: React.FC<OmanJourneyProps> = ({
+export const OmanJourney = ({
   tier,
   exactGrade,
   stars,
@@ -34,7 +19,7 @@ export const OmanJourney: React.FC<OmanJourneyProps> = ({
   onResetProgress,
   onSelectOutfit,
 }) => {
-  const [selectedLandmark, setSelectedLandmark] = useState<OmanLandmark>(OMAN_LANDMARKS[0]);
+  const [selectedLandmark, setSelectedLandmark] = useState(OMAN_LANDMARKS[0]);
 
   useEffect(() => {
     return () => stopSpeaking();
@@ -43,7 +28,7 @@ export const OmanJourney: React.FC<OmanJourneyProps> = ({
   const nextLocked = OMAN_LANDMARKS.find((l) => stars < l.requiredStars);
   const overallPct = Math.min(100, Math.round((stars / 20) * 100));
 
-  const handleTapLandmark = (landmark: OmanLandmark) => {
+  const handleTapLandmark = (landmark) => {
     const unlocked = stars >= landmark.requiredStars;
     setSelectedLandmark(landmark);
     if (unlocked) {

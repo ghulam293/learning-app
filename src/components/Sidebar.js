@@ -21,33 +21,10 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { ExactGrade, GradeTier, SkillMode, TabId } from '../types';
 import { GRADE_TIERS } from '../data/curriculum';
-import { StudentProgressSummary } from './ReportDashboard';
 import { playTap } from '../utils/sound';
 
-interface SidebarProps {
-  tier: GradeTier;
-  exactGrade: ExactGrade | null;
-  activeTab: TabId;
-  activeSkillMode: SkillMode;
-  stars: number;
-  streak: number;
-  darkMode: boolean;
-  muted: boolean;
-  showArabic: boolean;
-  mobileOpen: boolean;
-  progressSummary: StudentProgressSummary;
-  onCloseMobile: () => void;
-  onNavigateTab: (tab: TabId) => void;
-  onNavigateSkill: (skill: SkillMode) => void;
-  onToggleArabic: () => void;
-  onToggleMute: () => void;
-  onToggleDarkMode: () => void;
-  onBackHome: () => void;
-}
-
-export const Sidebar: React.FC<SidebarProps> = ({
+export const Sidebar = ({
   tier,
   exactGrade,
   activeTab,
@@ -71,13 +48,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const cefrShort =
     tier === 'little' ? 'Pre-A1' : tier === 'junior' ? 'A1–A2' : 'A2+–B1';
 
-  const handleTabClick = (tab: TabId) => {
+  const handleTabClick = (tab) => {
     playTap();
     onNavigateTab(tab);
     onCloseMobile();
   };
 
-  const handleSkillClick = (skill: SkillMode) => {
+  const handleSkillClick = (skill) => {
     playTap();
     onNavigateSkill(skill);
     onCloseMobile();
@@ -160,28 +137,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="space-y-1">
             {[
               {
-                id: 'watch' as TabId,
+                id: 'watch',
                 label: 'Video Courses',
                 meta: `${progressSummary.coursesPct}%`,
                 done: progressSummary.coursesPct === 100,
                 icon: PlayCircle,
               },
               {
-                id: 'play' as TabId,
+                id: 'play',
                 label: 'Play Games',
                 meta: `${progressSummary.gamesPct}%`,
                 done: progressSummary.gamesPct === 100,
                 icon: Gamepad2,
               },
               {
-                id: 'quiz' as TabId,
+                id: 'quiz',
                 label: 'Quick Quizzes',
                 meta: `${progressSummary.quizPct}%`,
                 done: progressSummary.quizPct >= 60,
                 icon: Sparkles,
               },
               {
-                id: 'journey' as TabId,
+                id: 'journey',
                 label: 'Report & Map',
                 meta: `${progressSummary.overallPct}%`,
                 done: progressSummary.overallPct >= 80,
@@ -231,25 +208,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="space-y-1">
             {[
               {
-                id: 'listening' as SkillMode,
+                id: 'listening',
                 label: 'Listening',
                 pct: progressSummary.listeningPct,
                 icon: Headphones,
               },
               {
-                id: 'reading' as SkillMode,
+                id: 'reading',
                 label: 'Reading',
                 pct: progressSummary.readingPct,
                 icon: BookOpen,
               },
               {
-                id: 'speaking' as SkillMode,
+                id: 'speaking',
                 label: 'Speaking Mic',
                 pct: progressSummary.speakingPct,
                 icon: Mic,
               },
               {
-                id: 'writing' as SkillMode,
+                id: 'writing',
                 label: 'Writing',
                 pct: progressSummary.writingPct,
                 icon: PenTool,

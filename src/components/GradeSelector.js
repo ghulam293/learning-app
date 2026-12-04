@@ -9,44 +9,11 @@ import {
   Sun,
   Volume2,
 } from 'lucide-react';
-import { ExactGrade, GradeTier, OutfitId, SkillMode, TabId } from '../types';
 import { EXACT_GRADES, GRADE_TIERS } from '../data/curriculum';
 import { TopUtilities } from './TopUtilities';
 import { playPop, playTap, speakText } from '../utils/sound';
 
-interface GradeSelectorProps {
-  stars: number;
-  streak: number;
-  overallPct?: number;
-  outfit: OutfitId;
-  darkMode?: boolean;
-  onToggleDarkMode?: () => void;
-  lastExactGrade: ExactGrade | null;
-  onSelectTier: (
-    tier: GradeTier,
-    exactGrade?: ExactGrade,
-    initialTab?: TabId,
-    initialSkill?: SkillMode
-  ) => void;
-}
-
-const LEVEL_CARDS: {
-  tier: GradeTier;
-  defaultGrade: ExactGrade;
-  gradesLabel: string;
-  cefr: string;
-  title: string;
-  tagline: string;
-  image: string;
-  overlayBg: string;
-  badgeClass: string;
-  btnClass: string;
-  pillBase: string;
-  pillActive: string;
-  accentLine: string;
-  emoji: string;
-  voiceText: string;
-}[] = [
+const LEVEL_CARDS = [
   {
     tier: 'little',
     defaultGrade: 'KG1',
@@ -100,7 +67,7 @@ const LEVEL_CARDS: {
   },
 ];
 
-export const GradeSelector: React.FC<GradeSelectorProps> = ({
+export const GradeSelector = ({
   stars,
   streak,
   overallPct = 0,
@@ -110,10 +77,10 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
   onSelectTier,
 }) => {
   const handlePick = (
-    tier: GradeTier,
-    exactGrade?: ExactGrade,
-    initialTab: TabId = 'watch',
-    initialSkill?: SkillMode
+    tier,
+    exactGrade,
+    initialTab = 'watch',
+    initialSkill
   ) => {
     playPop();
     const spoken = exactGrade
@@ -125,9 +92,9 @@ export const GradeSelector: React.FC<GradeSelectorProps> = ({
 
   const quickGradeEntry =
     EXACT_GRADES.find((g) => g.grade === lastExactGrade) ||
-    EXACT_GRADES.find((g) => g.grade === 'Grade 4')!;
+    EXACT_GRADES.find((g) => g.grade === 'Grade 4');
 
-  const handleQuickJump = (tab: TabId, skill?: SkillMode, spokenLabel?: string) => {
+  const handleQuickJump = (tab, skill, spokenLabel) => {
     playPop();
     if (spokenLabel) speakText(spokenLabel, 0.96);
     onSelectTier(quickGradeEntry.tier, quickGradeEntry.grade, tab, skill);

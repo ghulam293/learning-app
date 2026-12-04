@@ -11,7 +11,6 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { ExactGrade, GameId, GradeTier, OutfitId, SkillMode, TabId } from './types';
 import { AmbientSky } from './components/AmbientSky';
 import { GradeSelector } from './components/GradeSelector';
 import { TopBar } from './components/TopBar';
@@ -37,30 +36,9 @@ const OmanJourney = lazy(() =>
   import('./components/OmanJourney').then((m) => ({ default: m.OmanJourney }))
 );
 
-interface StarToast {
-  id: number;
-  amount: number;
-  reason: string;
-}
-
 const STORAGE_KEY = 'omansky_english_state_v4';
 
-interface SavedProgress {
-  stars: number;
-  streak: number;
-  outfit: OutfitId;
-  lastExactGrade: ExactGrade | null;
-  showArabic: boolean;
-  darkMode: boolean;
-  completedLessons: string[];
-  completedSkills: SkillMode[];
-  completedSkillIds: string[];
-  completedGames: GameId[];
-  completedQuizzes: GradeTier[];
-  bestQuizPct: Partial<Record<GradeTier, number>>;
-}
-
-const DEFAULT_SAVED: SavedProgress = {
+const DEFAULT_SAVED = {
   stars: 6,
   streak: 5,
   outfit: 'kuma',
@@ -75,7 +53,7 @@ const DEFAULT_SAVED: SavedProgress = {
   bestQuizPct: {},
 };
 
-function loadSavedProgress(): SavedProgress {
+function loadSavedProgress() {
   try {
     const raw =
       localStorage.getItem(STORAGE_KEY) ||
@@ -105,14 +83,14 @@ function loadSavedProgress(): SavedProgress {
 }
 
 export default function App() {
-  const [saved, setSaved] = useState<SavedProgress>(loadSavedProgress);
-  const [selectedTier, setSelectedTier] = useState<GradeTier | null>(null);
-  const [exactGrade, setExactGrade] = useState<ExactGrade | null>(saved.lastExactGrade);
-  const [activeTab, setActiveTab] = useState<TabId>('watch');
-  const [activeSkillMode, setActiveSkillMode] = useState<SkillMode>('listening');
+  const [saved, setSaved] = useState(loadSavedProgress);
+  const [selectedTier, setSelectedTier] = useState(null);
+  const [exactGrade, setExactGrade] = useState(saved.lastExactGrade);
+  const [activeTab, setActiveTab] = useState('watch');
+  const [activeSkillMode, setActiveSkillMode] = useState('listening');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [muted, setMuted] = useState(!isSoundEnabled());
-  const [toast, setToast] = useState<StarToast | null>(null);
+  const [toast, setToast] = useState(null);
 
   useEffect(() => {
     try {
@@ -127,7 +105,7 @@ export default function App() {
     setSaved((prev) => ({ ...prev, darkMode: !prev.darkMode }));
   };
 
-  const handleEarnStars = useCallback((amount: number, reason: string) => {
+  const handleEarnStars = useCallback((amount, reason) => {
     setSaved((prev) => ({ ...prev, stars: prev.stars + amount }));
     const id = Date.now();
     setToast({ id, amount, reason });
@@ -136,7 +114,7 @@ export default function App() {
     }, 3200);
   }, []);
 
-  const handleCompleteLesson = useCallback((lessonId: string) => {
+  const handleCompleteLesson = useCallback((lessonId) => {
     setSaved((prev) =>
       prev.completedLessons.includes(lessonId)
         ? prev
@@ -144,7 +122,7 @@ export default function App() {
     );
   }, []);
 
-  const handleCompleteSkill = useCallback((skill: SkillMode, itemId: string) => {
+  const handleCompleteSkill = useCallback((skill, itemId) => {
     setSaved((prev) => ({
       ...prev,
       completedSkills: prev.completedSkills.includes(skill)
@@ -156,7 +134,7 @@ export default function App() {
     }));
   }, []);
 
-  const handleCompleteGame = useCallback((gameId: GameId) => {
+  const handleCompleteGame = useCallback((gameId) => {
     setSaved((prev) =>
       prev.completedGames.includes(gameId)
         ? prev
@@ -164,7 +142,7 @@ export default function App() {
     );
   }, []);
 
-  const handleCompleteQuiz = useCallback((tier: GradeTier, scorePct: number) => {
+  const handleCompleteQuiz = useCallback((tier, scorePct) => {
     setSaved((prev) => ({
       ...prev,
       completedQuizzes: prev.completedQuizzes.includes(tier)
@@ -198,7 +176,7 @@ export default function App() {
     setSaved((prev) => ({ ...prev, showArabic: !prev.showArabic }));
   };
 
-  const handleSelectOutfit = (outfit: OutfitId) => {
+  const handleSelectOutfit = (outfit) => {
     setSaved((prev) => ({ ...prev, outfit }));
   };
 
@@ -240,13 +218,7 @@ export default function App() {
   const quizDone = progressSummary.quizPct >= 60;
   const journeyDone = progressSummary.overallPct >= 80;
 
-  const navSteps: {
-    id: TabId;
-    label: string;
-    icon: React.FC<{ className?: string }>;
-    activeBg: string;
-    done: boolean;
-  }[] = [
+  const navSteps = [
     {
       id: 'watch',
       label: 'Video Courses',

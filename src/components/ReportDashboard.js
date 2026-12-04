@@ -10,7 +10,6 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
-import { ExactGrade, GameId, GradeTier, SkillMode, TabId } from '../types';
 import { GRADE_TIERS, VIDEO_LESSONS } from '../data/curriculum';
 import {
   LISTENING_EXERCISES,
@@ -21,34 +20,7 @@ import {
 } from '../data/skillsData';
 import { playTap } from '../utils/sound';
 
-export interface StudentProgressSummary {
-  overallPct: number;
-  remainingPct: number;
-  coursesPct: number;
-  listeningPct: number;
-  readingPct: number;
-  speakingPct: number;
-  writingPct: number;
-  quizPct: number;
-  gamesPct: number;
-  completedLessonsCount: number;
-  totalLessonsCount: number;
-  completedItemsCount: number;
-  totalItemsCount: number;
-  levelLabel: string;
-  nextAction: { label: string; tab: TabId };
-}
-
-export function computeTierProgress(
-  tier: GradeTier,
-  data: {
-    completedLessons: string[];
-    completedSkillIds: string[];
-    completedSkills: SkillMode[];
-    completedGames: GameId[];
-    bestQuizPct: Partial<Record<GradeTier, number>>;
-  }
-): StudentProgressSummary {
+export function computeTierProgress(tier, data) {
   const tierLessons = VIDEO_LESSONS.filter((l) => l.tier === tier);
   const doneLessons = tierLessons.filter((l) => data.completedLessons.includes(l.id)).length;
   const coursesPct = tierLessons.length
@@ -128,7 +100,7 @@ export function computeTierProgress(
       ? 'Rising Explorer'
       : 'Getting Started';
 
-  let nextAction: { label: string; tab: TabId } = {
+  let nextAction = {
     label: 'Watch Video Course',
     tab: 'watch',
   };
@@ -163,18 +135,7 @@ export function computeTierProgress(
   };
 }
 
-interface ReportDashboardProps {
-  tier: GradeTier;
-  exactGrade: ExactGrade | null;
-  stars: number;
-  streak: number;
-  darkMode: boolean;
-  summary: StudentProgressSummary;
-  onJumpTab: (tab: TabId) => void;
-  onResetProgress: () => void;
-}
-
-export const ReportDashboard: React.FC<ReportDashboardProps> = ({
+export const ReportDashboard = ({
   tier,
   exactGrade,
   stars,
@@ -195,14 +156,7 @@ export const ReportDashboard: React.FC<ReportDashboardProps> = ({
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (summary.overallPct / 100) * circumference;
 
-  const skillBars: {
-    label: string;
-    emoji: string;
-    pct: number;
-    color: string;
-    bgSoft: string;
-    tab: TabId;
-  }[] = [
+  const skillBars = [
     {
       label: 'Video Courses',
       emoji: '🎬',

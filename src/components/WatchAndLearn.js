@@ -13,7 +13,6 @@ import {
   BookOpen,
   Lightbulb,
 } from 'lucide-react';
-import { GradeTier, OutfitId, VideoLesson, VocabHighlight } from '../types';
 import { FLASHCARDS, VIDEO_LESSONS } from '../data/curriculum';
 import { SalemMascot, SaraMascot } from './SalemMascot';
 import {
@@ -26,17 +25,7 @@ import {
   stopSpeaking,
 } from '../utils/sound';
 
-interface WatchAndLearnProps {
-  tier: GradeTier;
-  outfit: OutfitId;
-  darkMode: boolean;
-  showArabic: boolean;
-  completedLessons: string[];
-  onCompleteLesson: (lessonId: string) => void;
-  onEarnStars: (amount: number, reason: string) => void;
-}
-
-export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
+export const WatchAndLearn = ({
   tier,
   outfit,
   darkMode,
@@ -51,8 +40,8 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
   );
   const tierFlashcards = useMemo(() => FLASHCARDS[tier], [tier]);
 
-  const [selectedLessonId, setSelectedLessonId] = useState<string>(tierLessons[0]?.id ?? '');
-  const lesson: VideoLesson =
+  const [selectedLessonId, setSelectedLessonId] = useState(tierLessons[0]?.id ?? '');
+  const lesson =
     tierLessons.find((l) => l.id === selectedLessonId) || tierLessons[0];
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -61,14 +50,14 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
   const [pauseModalOpen, setPauseModalOpen] = useState(false);
   const [pauseCompleted, setPauseCompleted] = useState(false);
   const [pauseRewarded, setPauseRewarded] = useState(false);
-  const [pauseFeedback, setPauseFeedback] = useState<'idle' | 'wrong' | 'correct'>('idle');
+  const [pauseFeedback, setPauseFeedback] = useState('idle');
   const [lessonCompleted, setLessonCompleted] = useState(false);
-  const [activeVocab, setActiveVocab] = useState<VocabHighlight | null>(null);
-  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [activeVocab, setActiveVocab] = useState(null);
+  const [activeCardId, setActiveCardId] = useState(null);
 
-  const lastSpokenCueId = useRef<string | null>(null);
-  const currentTimeRef = useRef<number>(0);
-  const pauseTimeoutRef = useRef<number | null>(null);
+  const lastSpokenCueId = useRef(null);
+  const currentTimeRef = useRef(0);
+  const pauseTimeoutRef = useRef(null);
 
   // Sync default slow mode for KG1-Grade 2 learners
   useEffect(() => {
@@ -177,7 +166,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
     }
   }, [isPlaying, pauseModalOpen, currentCue, slowMode]);
 
-  const seekTo = (sec: number) => {
+  const seekTo = (sec) => {
     const clamped = Math.max(0, Math.min(lesson.durationSec, sec));
     currentTimeRef.current = clamped;
     setCurrentTime(clamped);
@@ -221,7 +210,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
     }
   };
 
-  const handleTimelineClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleTimelineClick = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const targetSec = ratio * lesson.durationSec;
@@ -232,7 +221,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
     }
   };
 
-  const handlePauseAnswer = (option: { isCorrect: boolean; label: string }) => {
+  const handlePauseAnswer = (option) => {
     if (pauseFeedback === 'correct') return;
 
     if (option.isCorrect) {
@@ -263,7 +252,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
     }
   };
 
-  const handleTapVocab = (vocab: VocabHighlight) => {
+  const handleTapVocab = (vocab) => {
     playPop();
     setIsPlaying(false);
     setActiveVocab(vocab);
@@ -276,7 +265,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
   // Render interactive clickable subtitle words
   const renderInteractiveSubtitle = () => {
     const tokens = currentCue.text.split(' ');
-    const highlightMap = new Map<string, VocabHighlight>();
+    const highlightMap = new Map();
     (currentCue.highlights || []).forEach((h) =>
       highlightMap.set(h.word.toLowerCase(), h)
     );
@@ -860,7 +849,7 @@ export const WatchAndLearn: React.FC<WatchAndLearnProps> = ({
               type="button"
               onClick={() => {
                 playTap();
-                speakText(lesson.scholarNote!.passage, slowMode ? 0.82 : 0.96);
+                speakText(lesson.scholarNote.passage, slowMode ? 0.82 : 0.96);
               }}
               className="px-3 py-1.5 rounded-lg bg-[#EBF0F7] text-[#1B365D] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#1B365D] hover:text-white transition-colors"
             >

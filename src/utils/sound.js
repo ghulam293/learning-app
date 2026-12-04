@@ -1,4 +1,4 @@
-let audioCtx: AudioContext | null = null;
+let audioCtx = null;
 let soundEnabled = true;
 
 // Pre-warm SpeechSynthesis voices on browsers where getVoices() loads asynchronously
@@ -9,7 +9,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   };
 }
 
-export function setSoundEnabled(enabled: boolean) {
+export function setSoundEnabled(enabled) {
   soundEnabled = enabled;
   if (!enabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -20,10 +20,10 @@ export function isSoundEnabled() {
   return soundEnabled;
 }
 
-function getAudioContext(): AudioContext | null {
+function getAudioContext() {
   if (!soundEnabled || typeof window === 'undefined') return null;
   if (!audioCtx) {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) {
       audioCtx = new Ctx();
     }
@@ -34,7 +34,7 @@ function getAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-export function speakText(text: string, rate = 1.0, onEnd?: () => void) {
+export function speakText(text, rate = 1.0, onEnd) {
   if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
     onEnd?.();
     return;

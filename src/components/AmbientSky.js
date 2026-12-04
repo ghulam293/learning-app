@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const AmbientSky: React.FC<{ darkMode?: boolean }> = ({ darkMode = false }) => {
+export const AmbientSky = ({ darkMode = false }) => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
       {/* Warm classical parchment / deep study wash */}

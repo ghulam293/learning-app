@@ -204,7 +204,77 @@ export const GradeSelector = ({
         </div>
       </header>
 
-      <main className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6 flex-1">
+      <div className="flex-1 flex">
+        {/* Left Sidebar: KG1 to Grade 9 */}
+        <aside
+          className={`hidden lg:flex flex-col w-60 xl:w-64 shrink-0 border-r sticky top-[73px] h-[calc(100vh-73px)] overflow-y-auto p-3.5 transition-colors ${
+            darkMode
+              ? 'bg-[#0E182B]/95 border-slate-800 text-white'
+              : 'bg-[#F8F4EB]/95 border-[#E2DACB] text-[#1C2434]'
+          }`}
+        >
+          <div className="px-2 mb-2.5 flex items-center justify-between">
+            <span
+              className={`text-[11px] font-extrabold uppercase tracking-[0.14em] ${
+                darkMode ? 'text-[#F3D58D]' : 'text-[#132645]'
+              }`}
+            >
+              Grades (KG1 – 9)
+            </span>
+            <span
+              className={`text-[10px] font-bold ${
+                darkMode ? 'text-slate-400' : 'text-[#64748B]'
+              }`}
+            >
+              11 Classes
+            </span>
+          </div>
+
+          <div className="space-y-1.5">
+            {EXACT_GRADES.map((item) => {
+              const isSelected = lastExactGrade === item.grade;
+              const activeClass =
+                item.tier === 'little'
+                  ? 'bg-[#A97618] text-white border-[#C9972C] shadow-sm'
+                  : item.tier === 'junior'
+                  ? 'bg-[#1A5E56] text-white border-[#2DD4BF]/50 shadow-sm'
+                  : 'bg-[#132645] text-white border-[#C9972C] shadow-sm';
+
+              return (
+                <button
+                  key={item.grade}
+                  type="button"
+                  onClick={() => handlePick(item.tier, item.grade)}
+                  className={`w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                    isSelected
+                      ? activeClass
+                      : darkMode
+                      ? 'bg-slate-800/70 border-slate-700/80 text-slate-200 hover:bg-slate-800 hover:border-slate-600'
+                      : 'bg-white border-[#E6DFD1] text-[#132645] hover:bg-[#F3EEE3] hover:border-[#C9972C]/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="text-base leading-none shrink-0">{item.emoji}</span>
+                    <span className="text-xs font-extrabold whitespace-nowrap">{item.grade}</span>
+                  </span>
+                  <span
+                    className={`text-[10px] font-semibold truncate ${
+                      isSelected
+                        ? 'text-white/90'
+                        : darkMode
+                        ? 'text-slate-400'
+                        : 'text-[#64748B]'
+                    }`}
+                  >
+                    {item.focus}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        <main className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6 flex-1 min-w-0">
         {/* Hero Showcase: Welcoming & Simple */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
@@ -472,6 +542,7 @@ export const GradeSelector = ({
           ))}
         </section>
       </main>
+      </div>
     </div>
   );
 };

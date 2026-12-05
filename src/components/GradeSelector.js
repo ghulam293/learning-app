@@ -292,7 +292,7 @@ export const GradeSelector = ({
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B162A]/85 via-[#0B162A]/25 to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-md bg-[#0E1D36]/80 backdrop-blur-md border border-[#C9972C]/45 text-[#F8F5EE] text-xs font-semibold tracking-wide">
-                Rowad Al-Ilm Al-Dowaliyah • IPS
+                International Pioneers School
               </span>
               <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-md bg-[#1A5E56]/90 border border-white/20 text-white text-xs font-semibold">
                 CEFR Pre-A1 – B1
@@ -313,7 +313,7 @@ export const GradeSelector = ({
                 </div>
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E6C577]">
-                    IPS English Academy
+                    IPS English Learning
                   </div>
                   <div className="font-serif-classic text-sm text-[#F8F5EE]/90 mt-0.5">
                     KG1 to Grade 9 Portal

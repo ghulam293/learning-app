@@ -337,6 +337,11 @@ export default function App() {
               mobileOpen={mobileMenuOpen}
               progressSummary={progressSummary}
               onCloseMobile={() => setMobileMenuOpen(false)}
+              onSelectGrade={(pickedTier, pickedGrade) => {
+                setSelectedTier(pickedTier);
+                setExactGrade(pickedGrade);
+                setSaved((prev) => ({ ...prev, lastExactGrade: pickedGrade }));
+              }}
               onNavigateTab={(tab) => setActiveTab(tab)}
               onNavigateSkill={(skill) => {
                 setActiveSkillMode(skill);

@@ -21,7 +21,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { GRADE_TIERS } from '../data/curriculum';
+import { EXACT_GRADES, GRADE_TIERS } from '../data/curriculum';
 import { playTap } from '../utils/sound';
 
 export const Sidebar = ({
@@ -37,6 +37,7 @@ export const Sidebar = ({
   mobileOpen,
   progressSummary,
   onCloseMobile,
+  onSelectGrade,
   onNavigateTab,
   onNavigateSkill,
   onToggleArabic,
@@ -128,6 +129,72 @@ export const Sidebar = ({
             </span>
           </div>
         </button>
+
+        {/* GRADES (KG1 TO GRADE 9) */}
+        <div>
+          <div className="px-2 mb-1.5 flex items-center justify-between">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#132645] dark:text-[#F3D58D]">
+              Grades (KG1 – 9)
+            </span>
+            <span className="text-[10px] font-bold text-[#64748B] dark:text-slate-400">
+              {exactGrade || tierMeta.grades}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {EXACT_GRADES.map((item, idx) => {
+              const isSelected = exactGrade === item.grade;
+              const isLastOdd = idx === EXACT_GRADES.length - 1;
+              const activeClass =
+                item.tier === 'little'
+                  ? 'bg-[#A97618] text-white border-[#C9972C] shadow-sm'
+                  : item.tier === 'junior'
+                  ? 'bg-[#1A5E56] text-white border-[#2DD4BF]/50 shadow-sm'
+                  : 'bg-[#132645] text-white border-[#C9972C] shadow-sm';
+
+              return (
+                <button
+                  key={item.grade}
+                  type="button"
+                  title={`${item.grade} — ${item.focus}`}
+                  onClick={() => {
+                    playTap();
+                    if (onSelectGrade) {
+                      onSelectGrade(item.tier, item.grade);
+                    }
+                    onCloseMobile();
+                  }}
+                  className={`${
+                    isLastOdd ? 'col-span-2 justify-between' : ''
+                  } px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all ${
+                    isSelected
+                      ? activeClass
+                      : darkMode
+                      ? 'bg-slate-800/70 border-slate-700/80 text-slate-200 hover:bg-slate-800 hover:border-slate-600'
+                      : 'bg-white border-[#E6DFD1] text-[#132645] hover:bg-[#F3EEE3] hover:border-[#C9972C]/60'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="text-sm leading-none">{item.emoji}</span>
+                    <span>{item.grade}</span>
+                  </span>
+                  {isLastOdd && (
+                    <span
+                      className={`text-[10px] font-bold truncate ${
+                        isSelected
+                          ? 'text-[#F3D58D]'
+                          : darkMode
+                          ? 'text-slate-400'
+                          : 'text-[#64748B]'
+                      }`}
+                    >
+                      {item.focus}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* SECTION 1: COURSES & ACTIVITIES */}
         <div>
